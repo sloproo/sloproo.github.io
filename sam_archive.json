@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-11-28",
+    "puzzle_id": "e30957797d8a",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals are a tough row to hoe",
+    "share_url": "https://cluesbysam.com/s/archive/e30957797d8a",
+    "stats": {
+      "p1": 237943,
+      "p5": 327639,
+      "p10": 378459,
+      "p25": 517045,
+      "p50": 778279,
+      "p75": 1221827,
+      "perfect_rate": 0.13458751314331183,
+      "no_hint_rate": 0.4490323680695672
+    }
+  },
+  {
     "date": "2026-11-27",
     "puzzle_id": "6a2df9cf8eb6",
     "difficulty": "Hard",
