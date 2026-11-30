@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-11-29",
+    "puzzle_id": "375c727edb52",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals aren't fans of history",
+    "share_url": "https://cluesbysam.com/s/archive/375c727edb52",
+    "stats": {
+      "p1": 175595,
+      "p5": 260313,
+      "p10": 316121,
+      "p25": 430157,
+      "p50": 630110,
+      "p75": 957437,
+      "perfect_rate": 0.21664416349576532,
+      "no_hint_rate": 0.4892598502516264
+    }
+  },
+  {
     "date": "2026-11-28",
     "puzzle_id": "e30957797d8a",
     "difficulty": "Hard",
