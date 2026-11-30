@@ -1,14 +1,14 @@
 
 /**
  * Bluesky Feed Fetcher
- * Fetches latest posts from pyry.bsky.social
+ * Fetches latest posts from pyry.eu
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('bluesky-feed');
     if (!container) return; // Exit if container not found
 
-    const ACTOR = 'pyry.bsky.social';
+    const ACTOR = 'pyry.eu';
     // Fetch 20 to have buffer for filtering replies
     const API_URL = `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${ACTOR}&limit=20`;
 
