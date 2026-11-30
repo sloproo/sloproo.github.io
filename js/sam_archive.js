@@ -341,10 +341,15 @@ function showTooltip(element, puzzles) {
             if (data.puzzle_number != null) title += ` Tehtävä #${data.puzzle_number}`;
         }
 
+        // Show author if present (community puzzles)
+        const authorHtml = data.author
+            ? `<div style="margin-top:3px; color:#555; font-size:0.9em;">✏️ ${data.author}</div>`
+            : '';
+
         html += `
             <div style="${puzzles.length > 1 ? 'padding: 5px; background: rgba(0,0,0,0.05);' : ''}">
                 <h4>${title}${puzzles.length > 1 && data.date ? ` (#${index + 1})` : ''}</h4>
-                <b>${data.difficulty || 'Vaikeustaso ei tiedossa'}</b><br>
+                <b>${data.difficulty || 'Vaikeustaso ei tiedossa'}</b>${authorHtml}<br>
                 ${data.flavor_text ? `<i>${data.flavor_text}</i>` : ''}
                 ${statsHtml}
             </div>
