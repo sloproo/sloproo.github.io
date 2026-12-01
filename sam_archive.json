@@ -60,14 +60,14 @@
     "flavor_text": "Two innocents have gone too far with the calendars",
     "share_url": "https://cluesbysam.com/s/archive/3b35ce4db6fa",
     "stats": {
-      "p1": 74064,
-      "p5": 96430,
-      "p10": 112410,
-      "p25": 148385,
-      "p50": 214363,
-      "p75": 325195,
-      "perfect_rate": 0.4713963419547176,
-      "no_hint_rate": 0.8157682700829909
+      "p1": 76968,
+      "p5": 99948,
+      "p10": 117729,
+      "p25": 158054,
+      "p50": 233514,
+      "p75": 358617,
+      "perfect_rate": 0.42902711323763953,
+      "no_hint_rate": 0.777530507028671
     }
   },
   {
