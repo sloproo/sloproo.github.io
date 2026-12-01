@@ -14,6 +14,76 @@
     "date": "void"
   },
   {
+    "date": "2026-11-30",
+    "puzzle_id": "a45175-29507c19721d0184",
+    "difficulty": "Tricky",
+    "author": "Jamie",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a45175-29507c19721d0184"
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "7b55b3-93a659084a7f920d",
+    "difficulty": "Medium",
+    "author": "emily",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=7b55b3-93a659084a7f920d"
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "6336a1b39c71",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/help/6336a1b39c71"
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "5c5f7f-d7d5566126eee6bc",
+    "difficulty": "Tricky",
+    "author": "WoodFS",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=5c5f7f-d7d5566126eee6bc"
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "5c5f7f-843e8d4e3b76e53d",
+    "difficulty": "Hard",
+    "author": "WoodFS",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=5c5f7f-843e8d4e3b76e53d"
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "4c4bcacede03",
+    "difficulty": "Easy",
+    "share_url": "https://cluesbysam.com/s/help/4c4bcacede03"
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "3b35ce4db6fa",
+    "difficulty": "Easy",
+    "flavor_text": "Two innocents have gone too far with the calendars",
+    "share_url": "https://cluesbysam.com/s/archive/3b35ce4db6fa",
+    "stats": {
+      "p1": 76968,
+      "p5": 99948,
+      "p10": 117729,
+      "p25": 158054,
+      "p50": 233514,
+      "p75": 358617,
+      "perfect_rate": 0.42902711323763953,
+      "no_hint_rate": 0.777530507028671
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "22b521-71bc011cc2f559b8",
+    "difficulty": "Tricky",
+    "author": "ylhddy",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=22b521-71bc011cc2f559b8"
+  },
+  {
+    "date": "2026-11-30",
+    "puzzle_id": "0c2324f04b89",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/0c2324f04b89"
+  },
+  {
     "date": "2026-11-29",
     "puzzle_id": "375c727edb52",
     "difficulty": "Hard",
@@ -117,6 +187,26 @@
   },
   {
     "date": "2026-11-23",
+    "puzzle_id": "fcb9e9ebf504",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/fcb9e9ebf504"
+  },
+  {
+    "date": "2026-11-23",
+    "puzzle_id": "f9fb73-1e9410accfb73c1b",
+    "difficulty": "Tricky",
+    "author": "ruffle",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-1e9410accfb73c1b"
+  },
+  {
+    "date": "2026-11-23",
+    "puzzle_id": "ed0c6c-5a3456a0d97dc659",
+    "difficulty": "Medium",
+    "author": "Calenmir",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=ed0c6c-5a3456a0d97dc659"
+  },
+  {
+    "date": "2026-11-23",
     "puzzle_id": "ebb3d73a7a68",
     "difficulty": "Easy",
     "flavor_text": "The innocents are running out of time",
@@ -131,6 +221,32 @@
       "perfect_rate": 0.5924655020551967,
       "no_hint_rate": 0.8768166470933646
     }
+  },
+  {
+    "date": "2026-11-23",
+    "puzzle_id": "a8611a-9bc5b79985ffb799",
+    "difficulty": "Brutal",
+    "author": "sneil",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a8611a-9bc5b79985ffb799"
+  },
+  {
+    "date": "2026-11-23",
+    "puzzle_id": "a52d59-800efcba29be0aae",
+    "difficulty": "Tricky",
+    "author": "Marshy",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a52d59-800efcba29be0aae"
+  },
+  {
+    "date": "2026-11-23",
+    "puzzle_id": "7ffc7ba40b20",
+    "difficulty": "Brutal",
+    "share_url": "https://cluesbysam.com/s/help/7ffc7ba40b20"
+  },
+  {
+    "date": "2026-11-23",
+    "puzzle_id": "79f26d4f2d67",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/79f26d4f2d67"
   },
   {
     "date": "2026-11-22",
@@ -236,6 +352,26 @@
   },
   {
     "date": "2026-11-16",
+    "puzzle_id": "e24c2590d1da",
+    "difficulty": "Evil",
+    "share_url": "https://cluesbysam.com/s/help/e24c2590d1da"
+  },
+  {
+    "date": "2026-11-16",
+    "puzzle_id": "a8611a-1be5ed8d304f7432",
+    "difficulty": "Tricky",
+    "author": "sneil",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a8611a-1be5ed8d304f7432"
+  },
+  {
+    "date": "2026-11-16",
+    "puzzle_id": "a45175-d046d4d95e39a1d0",
+    "difficulty": "Medium",
+    "author": "Jamie",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a45175-d046d4d95e39a1d0"
+  },
+  {
+    "date": "2026-11-16",
     "puzzle_id": "99c39e0bb6bf",
     "difficulty": "Easy",
     "flavor_text": "One criminal should work on branding",
@@ -250,6 +386,31 @@
       "perfect_rate": 0.5384790226347193,
       "no_hint_rate": 0.8878871105218297
     }
+  },
+  {
+    "date": "2026-11-16",
+    "puzzle_id": "62bcefbaee7e",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/62bcefbaee7e"
+  },
+  {
+    "date": "2026-11-16",
+    "puzzle_id": "5270ff-0fded2f37e1c69d7",
+    "difficulty": "Tricky",
+    "author": "aquagi01",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=5270ff-0fded2f37e1c69d7"
+  },
+  {
+    "date": "2026-11-16",
+    "puzzle_id": "2f53ddd91182",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/2f53ddd91182"
+  },
+  {
+    "date": "2026-11-16",
+    "puzzle_id": "0bbf23877333",
+    "difficulty": "Easy",
+    "share_url": "https://cluesbysam.com/s/help/0bbf23877333"
   },
   {
     "date": "2026-11-15",
@@ -352,6 +513,45 @@
       "perfect_rate": 0.5394075769626195,
       "no_hint_rate": 0.8376365152955326
     }
+  },
+  {
+    "date": "2026-11-09",
+    "puzzle_id": "e372c19bd9da",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/e372c19bd9da"
+  },
+  {
+    "date": "2026-11-09",
+    "puzzle_id": "cad821-0993d3e37a43f0ee",
+    "difficulty": "Tricky",
+    "author": "anarwhal",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=cad821-0993d3e37a43f0ee"
+  },
+  {
+    "date": "2026-11-09",
+    "puzzle_id": "a52d59-3bd1a866f713cadd",
+    "difficulty": "Tricky",
+    "author": "Marshy",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a52d59-3bd1a866f713cadd"
+  },
+  {
+    "date": "2026-11-09",
+    "puzzle_id": "9dd43d-2e04add3b3939ef8",
+    "difficulty": "Hard",
+    "author": "DrFox",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=9dd43d-2e04add3b3939ef8"
+  },
+  {
+    "date": "2026-11-09",
+    "puzzle_id": "6038da6d8220",
+    "difficulty": "Brutal",
+    "share_url": "https://cluesbysam.com/s/help/6038da6d8220"
+  },
+  {
+    "date": "2026-11-09",
+    "puzzle_id": "2788f3bd6814",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/2788f3bd6814"
   },
   {
     "date": "2026-11-09",
@@ -474,6 +674,39 @@
   },
   {
     "date": "2026-11-02",
+    "puzzle_id": "fc4cbafc1687",
+    "difficulty": "Evil",
+    "share_url": "https://cluesbysam.com/s/help/fc4cbafc1687"
+  },
+  {
+    "date": "2026-11-02",
+    "puzzle_id": "d5c648af567c",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/d5c648af567c"
+  },
+  {
+    "date": "2026-11-02",
+    "puzzle_id": "cad821-e0f56e3fb66462ab",
+    "difficulty": "Tricky",
+    "author": "cad821",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=cad821-e0f56e3fb66462ab"
+  },
+  {
+    "date": "2026-11-02",
+    "puzzle_id": "a52d59-aba82cdf198a64c3",
+    "difficulty": "Tricky",
+    "author": "a52d59",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a52d59-aba82cdf198a64c3"
+  },
+  {
+    "date": "2026-11-02",
+    "puzzle_id": "9dd43d-fff19eb69ba3ab07",
+    "difficulty": "Medium",
+    "author": "DrFox",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=9dd43d-fff19eb69ba3ab07"
+  },
+  {
+    "date": "2026-11-02",
     "puzzle_id": "93372fa5f71c",
     "difficulty": "Easy",
     "flavor_text": "One criminal is specialized in unicellular organisms",
@@ -488,6 +721,25 @@
       "perfect_rate": 0.501168912626157,
       "no_hint_rate": 0.8297188907684413
     }
+  },
+  {
+    "date": "2026-11-02",
+    "puzzle_id": "89be5da89b90",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/89be5da89b90"
+  },
+  {
+    "date": "2026-11-02",
+    "puzzle_id": "6e442a-7fc107cf0f474ed5",
+    "difficulty": "Tricky",
+    "author": "6e442a",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=6e442a-7fc107cf0f474ed5"
+  },
+  {
+    "date": "2026-11-02",
+    "puzzle_id": "618ee2234ea8",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/help/618ee2234ea8"
   },
   {
     "date": "2026-11-01",
@@ -593,6 +845,24 @@
   },
   {
     "date": "2026-10-26",
+    "puzzle_id": "f9fb73-b9cdecedc010398c",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-b9cdecedc010398c"
+  },
+  {
+    "date": "2026-10-26",
+    "puzzle_id": "a45175-3fe4dca23c0c5c24",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a45175-3fe4dca23c0c5c24"
+  },
+  {
+    "date": "2026-10-26",
+    "puzzle_id": "a199b04dba70",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/a199b04dba70"
+  },
+  {
+    "date": "2026-10-26",
     "puzzle_id": "3cd92b8a41cd",
     "difficulty": "Easy",
     "flavor_text": "One innocent should watch out for his neighbor",
@@ -607,6 +877,30 @@
       "perfect_rate": 0.4100878929448096,
       "no_hint_rate": 0.7864438989627048
     }
+  },
+  {
+    "date": "2026-10-26",
+    "puzzle_id": "268fb42673fe",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/268fb42673fe"
+  },
+  {
+    "date": "2026-10-26",
+    "puzzle_id": "22b521-48447f1b21403c4f",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=22b521-48447f1b21403c4f"
+  },
+  {
+    "date": "2026-10-26",
+    "puzzle_id": "1f6a0879516e",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/1f6a0879516e"
+  },
+  {
+    "date": "2026-10-26",
+    "puzzle_id": "02caa0815dac",
+    "difficulty": "Brutal",
+    "share_url": "https://cluesbysam.com/s/help/02caa0815dac"
   },
   {
     "date": "2026-10-25",
@@ -712,6 +1006,24 @@
   },
   {
     "date": "2026-10-19",
+    "puzzle_id": "f9fb73-9435f4ebadbb8d72",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-9435f4ebadbb8d72"
+  },
+  {
+    "date": "2026-10-19",
+    "puzzle_id": "e9e2740a5a35",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/e9e2740a5a35"
+  },
+  {
+    "date": "2026-10-19",
+    "puzzle_id": "c778492956e0",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/c778492956e0"
+  },
+  {
+    "date": "2026-10-19",
     "puzzle_id": "c2c4ab423c30",
     "difficulty": "Easy",
     "flavor_text": "The innocents placed a tall order",
@@ -726,6 +1038,30 @@
       "perfect_rate": 0.48998978162964085,
       "no_hint_rate": 0.7739090943496196
     }
+  },
+  {
+    "date": "2026-10-19",
+    "puzzle_id": "a8611a-8a2f2c259285fd9e",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a8611a-8a2f2c259285fd9e"
+  },
+  {
+    "date": "2026-10-19",
+    "puzzle_id": "a8250c40a524",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/help/a8250c40a524"
+  },
+  {
+    "date": "2026-10-19",
+    "puzzle_id": "a45175-a1c0cb1afe789848",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a45175-a1c0cb1afe789848"
+  },
+  {
+    "date": "2026-10-19",
+    "puzzle_id": "22b521-5a7ea432dce10354",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=22b521-5a7ea432dce10354"
   },
   {
     "date": "2026-10-18",
@@ -828,6 +1164,54 @@
       "perfect_rate": 0.3997974759502691,
       "no_hint_rate": 0.8490258218163407
     }
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "f9fb73-14a916bf0b0f386d",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-14a916bf0b0f386d"
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "f9773b3e3820",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/help/f9773b3e3820"
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "b780610a46ad",
+    "difficulty": "Easy",
+    "share_url": "https://cluesbysam.com/s/help/b780610a46ad"
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "a52d59-0b057ee2ead13df9",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a52d59-0b057ee2ead13df9"
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "9dd43d-2cc25a7c5a33fd9f",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=9dd43d-2cc25a7c5a33fd9f"
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "962901444a8e",
+    "difficulty": "Brutal",
+    "share_url": "https://cluesbysam.com/s/help/962901444a8e"
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "3dd12ecb95f7",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/3dd12ecb95f7"
+  },
+  {
+    "date": "2026-10-12",
+    "puzzle_id": "22b521-ccf46c5a5808d0a9",
+    "difficulty": "Easy",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=22b521-ccf46c5a5808d0a9"
   },
   {
     "date": "2026-10-12",
@@ -966,6 +1350,48 @@
     }
   },
   {
+    "date": "2026-10-05",
+    "puzzle_id": "f9fb73-6ea1888760dc096d",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-6ea1888760dc096d"
+  },
+  {
+    "date": "2026-10-05",
+    "puzzle_id": "ed0c6c-b270fc8dea262c8c",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=ed0c6c-b270fc8dea262c8c"
+  },
+  {
+    "date": "2026-10-05",
+    "puzzle_id": "a52d59-d9092ed229e20b94",
+    "difficulty": "Easy",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a52d59-d9092ed229e20b94"
+  },
+  {
+    "date": "2026-10-05",
+    "puzzle_id": "96cffea036cb",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/96cffea036cb"
+  },
+  {
+    "date": "2026-10-05",
+    "puzzle_id": "67ebe0c5a184",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/help/67ebe0c5a184"
+  },
+  {
+    "date": "2026-10-05",
+    "puzzle_id": "2af98397999b",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/2af98397999b"
+  },
+  {
+    "date": "2026-10-05",
+    "puzzle_id": "22b521-aa2ac59c3789554f",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=22b521-aa2ac59c3789554f"
+  },
+  {
     "date": "2026-10-04",
     "puzzle_id": "e9c470156c04",
     "difficulty": "Hard",
@@ -1069,6 +1495,12 @@
   },
   {
     "date": "2026-09-28",
+    "puzzle_id": "ed0c6c-48db3af80b4e8f1a",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=ed0c6c-48db3af80b4e8f1a"
+  },
+  {
+    "date": "2026-09-28",
     "puzzle_id": "eb1973cc75f5",
     "difficulty": "Easy",
     "flavor_text": "One criminal likes plain old forks",
@@ -1083,6 +1515,36 @@
       "perfect_rate": 0.43313576588257086,
       "no_hint_rate": 0.8745693646971662
     }
+  },
+  {
+    "date": "2026-09-28",
+    "puzzle_id": "a52d59-45de3c13fc4c45e6",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a52d59-45de3c13fc4c45e6"
+  },
+  {
+    "date": "2026-09-28",
+    "puzzle_id": "563834ddf4b3",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/563834ddf4b3"
+  },
+  {
+    "date": "2026-09-28",
+    "puzzle_id": "3688bb-4b6e4f6dabf84adf",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=3688bb-4b6e4f6dabf84adf"
+  },
+  {
+    "date": "2026-09-28",
+    "puzzle_id": "1d4625743ed1",
+    "difficulty": "Evil",
+    "share_url": "https://cluesbysam.com/s/help/1d4625743ed1"
+  },
+  {
+    "date": "2026-09-28",
+    "puzzle_id": "0fbccf8ed70a",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/0fbccf8ed70a"
   },
   {
     "date": "2026-09-27",
@@ -1188,6 +1650,24 @@
   },
   {
     "date": "2026-09-21",
+    "puzzle_id": "fa96d629d5f9",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/fa96d629d5f9"
+  },
+  {
+    "date": "2026-09-21",
+    "puzzle_id": "a29cee9d3d0f",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/a29cee9d3d0f"
+  },
+  {
+    "date": "2026-09-21",
+    "puzzle_id": "782da6860ce9",
+    "difficulty": "Easy",
+    "share_url": "https://cluesbysam.com/s/help/782da6860ce9"
+  },
+  {
+    "date": "2026-09-21",
     "puzzle_id": "5c7b4296e8dc",
     "difficulty": "Easy",
     "flavor_text": "All criminals make mistakes, some worse than others",
@@ -1202,6 +1682,12 @@
       "perfect_rate": 0.5123040880446035,
       "no_hint_rate": 0.8480104607449649
     }
+  },
+  {
+    "date": "2026-09-21",
+    "puzzle_id": "50655f044590",
+    "difficulty": "Brutal",
+    "share_url": "https://cluesbysam.com/s/help/50655f044590"
   },
   {
     "date": "2026-09-20",
@@ -1307,6 +1793,24 @@
   },
   {
     "date": "2026-09-14",
+    "puzzle_id": "c2871111433d",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/c2871111433d"
+  },
+  {
+    "date": "2026-09-14",
+    "puzzle_id": "7b4541beaf8b",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/7b4541beaf8b"
+  },
+  {
+    "date": "2026-09-14",
+    "puzzle_id": "3558f1a3b7b0",
+    "difficulty": "Brutal",
+    "share_url": "https://cluesbysam.com/s/help/3558f1a3b7b0"
+  },
+  {
+    "date": "2026-09-14",
     "puzzle_id": "248454e1a738",
     "difficulty": "Easy",
     "flavor_text": "One criminal might like skirlie",
@@ -1321,6 +1825,12 @@
       "perfect_rate": 0.5336573554807812,
       "no_hint_rate": 0.8960636650109491
     }
+  },
+  {
+    "date": "2026-09-14",
+    "puzzle_id": "131ccd405521",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/131ccd405521"
   },
   {
     "date": "2026-09-13",
@@ -1426,6 +1936,12 @@
   },
   {
     "date": "2026-09-07",
+    "puzzle_id": "f403120799d6",
+    "difficulty": "Brutal",
+    "share_url": "https://cluesbysam.com/s/help/f403120799d6"
+  },
+  {
+    "date": "2026-09-07",
     "puzzle_id": "eb9b08fd8839",
     "difficulty": "Easy",
     "flavor_text": "The criminals have read different rules",
@@ -1440,6 +1956,18 @@
       "perfect_rate": 0.4537289215970331,
       "no_hint_rate": 0.7792007108226613
     }
+  },
+  {
+    "date": "2026-09-07",
+    "puzzle_id": "d367b35963ba",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/d367b35963ba"
+  },
+  {
+    "date": "2026-09-07",
+    "puzzle_id": "136be48b235d",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/136be48b235d"
   },
   {
     "date": "2026-09-06",
@@ -1545,6 +2073,12 @@
   },
   {
     "date": "2026-08-31",
+    "puzzle_id": "fa4feab37150",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/help/fa4feab37150"
+  },
+  {
+    "date": "2026-08-31",
     "puzzle_id": "eb324d2b87c5",
     "difficulty": "Easy",
     "flavor_text": "Criminals and innocents have opposing world views",
@@ -1559,6 +2093,18 @@
       "perfect_rate": 0.4521382495819065,
       "no_hint_rate": 0.8140678506012583
     }
+  },
+  {
+    "date": "2026-08-31",
+    "puzzle_id": "cf6c94251da2",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/cf6c94251da2"
+  },
+  {
+    "date": "2026-08-31",
+    "puzzle_id": "0c61e3720277",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/0c61e3720277"
   },
   {
     "date": "2026-08-30",
@@ -1661,6 +2207,24 @@
       "perfect_rate": 0.5483033343169077,
       "no_hint_rate": 0.8218550211468476
     }
+  },
+  {
+    "date": "2026-08-24",
+    "puzzle_id": "f786da228be1",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/f786da228be1"
+  },
+  {
+    "date": "2026-08-24",
+    "puzzle_id": "cca71baa3f7a",
+    "difficulty": "Evil",
+    "share_url": "https://cluesbysam.com/s/help/cca71baa3f7a"
+  },
+  {
+    "date": "2026-08-24",
+    "puzzle_id": "c4f7da7282cf",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/c4f7da7282cf"
   },
   {
     "date": "2026-08-24",
@@ -1780,6 +2344,24 @@
       "perfect_rate": 0.38556883576803896,
       "no_hint_rate": 0.7479710786483695
     }
+  },
+  {
+    "date": "2026-08-17",
+    "puzzle_id": "f7f9bd85281f",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/help/f7f9bd85281f"
+  },
+  {
+    "date": "2026-08-17",
+    "puzzle_id": "42cac5f07542",
+    "difficulty": "Evil",
+    "share_url": "https://cluesbysam.com/s/help/42cac5f07542"
+  },
+  {
+    "date": "2026-08-17",
+    "puzzle_id": "3bd7785ff53d",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/3bd7785ff53d"
   },
   {
     "date": "2026-08-17",
@@ -2056,6 +2638,54 @@
   },
   {
     "date": "2026-08-03",
+    "puzzle_id": "f9fb73-f00a96ec06140968",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-f00a96ec06140968"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "f9fb73-e6370e64b50accd1",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-e6370e64b50accd1"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "f9fb73-dd6ff5e0b8f8508b",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-dd6ff5e0b8f8508b"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "f9fb73-b3d3d6d049c9a1b8",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-b3d3d6d049c9a1b8"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "f9fb73-849b09217341ec9a",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-849b09217341ec9a"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "f9fb73-71e4d2c54bedeae5",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=f9fb73-71e4d2c54bedeae5"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "ed0c6c-7335f01b118715a3",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=ed0c6c-7335f01b118715a3"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "dae4d9-9cbe2f883b3ed8c4",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=dae4d9-9cbe2f883b3ed8c4"
+  },
+  {
+    "date": "2026-08-03",
     "puzzle_id": "c1e26fb1f97b",
     "difficulty": "Easy",
     "flavor_text": "If one criminal was innocent, everything would be different",
@@ -2070,6 +2700,120 @@
       "perfect_rate": 0.5734121464997682,
       "no_hint_rate": 0.8544042651831247
     }
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "a8611a-ed3553073b490374",
+    "difficulty": "Easy",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a8611a-ed3553073b490374"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "a8611a-87184cc59fa70a97",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a8611a-87184cc59fa70a97"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "a8611a-483ec7fcdb04a2bc",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=a8611a-483ec7fcdb04a2bc"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "9dd43d-c930b81f857fd08d",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=9dd43d-c930b81f857fd08d"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "9dd43d-6836a2c88050b849",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=9dd43d-6836a2c88050b849"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "9dd43d-0aae00ce1286e861",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=9dd43d-0aae00ce1286e861"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "89fd55-9ff9dc98c59c75fa",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=89fd55-9ff9dc98c59c75fa"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "89fd55-69960ebcaf633cbd",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=89fd55-69960ebcaf633cbd"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "89fd55-06bf4ff86dd2cbf2",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=89fd55-06bf4ff86dd2cbf2"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "758cea-48a323aed675eb21",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=758cea-48a323aed675eb21"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "70ce57-1de1ecdfe6c780dc",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=70ce57-1de1ecdfe6c780dc"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "6e442a-a946cfc2fe843c8c",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=6e442a-a946cfc2fe843c8c"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "6e442a-1a0051697db289bc",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=6e442a-1a0051697db289bc"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "6b2d4ad132eb",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/help/6b2d4ad132eb"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "5270ff-ac05e3ed1d2b081c",
+    "difficulty": "Medium",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=5270ff-ac05e3ed1d2b081c"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "5270ff-8165d6419ae3b06d",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=5270ff-8165d6419ae3b06d"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "2c715f-19fe14ff67087efe",
+    "difficulty": "Tricky",
+    "share_url": "https://cluesbysam.com/s/play/?puzzleId=2c715f-19fe14ff67087efe"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "110077f2ef8c",
+    "difficulty": "Hard",
+    "share_url": "https://cluesbysam.com/s/help/110077f2ef8c"
+  },
+  {
+    "date": "2026-08-03",
+    "puzzle_id": "0f180325231b",
+    "difficulty": "Evil",
+    "share_url": "https://cluesbysam.com/s/help/0f180325231b"
   },
   {
     "date": "2026-08-02",
