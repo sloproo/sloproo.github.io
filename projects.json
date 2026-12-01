@@ -30,7 +30,7 @@
   {
     "id": 5,
     "name": "Koodausprojektejani Githubissa",
-    "description": "Enemmän ja vähemmän julkaisukelpoisia koodausprojekteja viime vuosilta. Mukana mm. <a href=\"https://adventofcode.com\">Advent of Code</a> -koodauskalenterin ratkaisuni ja <a href=\"https://hallamaa.iki.fi/\">nämä sivut</a>.",
+    "description": "Enemmän ja vähemmän julkaisukelpoisia koodausprojekteja viime vuosilta. Mukana mm. <a href=\"https://adventofcode.com\">Advent of Code</a> -koodauskalenterin ratkaisuni ja <a href=\"https://pyry.eu/\">nämä sivut</a>.",
     "image": "https://github.com/fluidicon.png",
     "link": "https://github.com/sloproo/"
   },

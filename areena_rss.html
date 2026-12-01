@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyry Hallamaa - Areena RSS</title>
+
+    <!-- SIVUN IKONI (FAVICON) -->
+    <link rel="icon" type="image/png" href="images/icon_p.png">
+
+    <!-- Tyylit -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Jaettu logiikka -->
+    <script src="js/common.js"></script>
+</head>
+
+<body>
+
+    <table class="main-layout" cellpadding="0" cellspacing="0">
+        <!-- HEADER -->
+        <tr>
+            <td colspan="2"
+                style="background-color: #003366; height: 90px; vertical-align: middle; border-bottom: 3px ridge #fff;">
+                <center>
+                    <h1 style="color: white; margin: 0;">Pyry Hallamaa</h1>
+                    <span style="color: #ffffcc; font-size: 12px; font-family: 'Times New Roman';">~*~ Personal Home
+                        Page ~*~</span>
+                </center>
+            </td>
+        </tr>
+
+        <tr>
+            <!-- SIDEBAR -->
+            <td class="sidebar" id="nav-placeholder">
+                <br>
+                Ladataan valikkoa...
+            </td>
+
+            <!-- CONTENT -->
+            <td class="content">
+                <h2>Areena RSS</h2>
+
+                <p>Liitä Yle Areenan ohjelman URL alla olevaan kenttään.</p>
+
+                <hr class="divider">
+                <br>
+
+                <div
+                    style="background-color: rgba(255, 255, 255, 0.7); padding: 15px; border: 2px ridge #cccccc; text-align: left;">
+                    <label for="areena-url"><b>Ohjelman URL:</b></label><br>
+                    <input type="text" id="areena-url" placeholder="https://areena.yle.fi/1-4173363"
+                        style="width: 100%; box-sizing: border-box; font-family: 'Courier New', monospace; font-size: 13px; padding: 5px; margin-top: 5px; border: 2px inset #ffffff; background-color: #ffffff;">
+
+                    <div style="margin-top: 15px;">
+                        <label for="rss-output"><b>RSS-feedin osoite:</b></label>
+                        <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 5px;">
+                            <tr>
+                                <td style="padding: 0; vertical-align: middle;">
+                                    <input type="text" id="rss-output" readonly
+                                        placeholder="RSS-osoite ilmestyy tähän..."
+                                        style="width: 100%; box-sizing: border-box; font-family: 'Courier New', monospace; font-size: 13px; padding: 5px; border: 2px inset #ffffff; background-color: #f0f0f0;">
+                                </td>
+                                <td style="padding: 0 0 0 8px; width: 1%; white-space: nowrap; vertical-align: middle;">
+                                    <button type="button" id="copy-btn" class="nav-button"
+                                        style="display: inline-block; width: auto; margin: 0; padding: 5px 12px;"
+                                        disabled>Kopioi</button>
+                                </td>
+                            </tr>
+                        </table>
+                        <div id="rss-status" style="margin-top: 8px; font-size: 12px; min-height: 16px;"></div>
+                    </div>
+                </div>
+
+                <br><br>
+                <small>
+                    Copyright &copy; 2026 Pyry Hallamaa<br>
+                    <a href="#">Takaisin ylös</a>
+                </small>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlInput = document.getElementById('areena-url');
+            const rssOutput = document.getElementById('rss-output');
+            const copyBtn = document.getElementById('copy-btn');
+            const statusDiv = document.getElementById('rss-status');
+
+            function updateRss() {
+                const raw = urlInput.value.trim();
+                if (!raw) {
+                    rssOutput.value = '';
+                    copyBtn.disabled = true;
+                    statusDiv.innerHTML = '';
+                    return;
+                }
+
+                const match = raw.match(/\b(\d+-\d+)\b/);
+                if (match) {
+                    const rssUrl = `https://areena-feeds.yle.fi/areena/v1/series/${match[1]}.rss`;
+                    rssOutput.value = rssUrl;
+                    copyBtn.disabled = false;
+                    statusDiv.innerHTML = `<a href="${rssUrl}" target="_blank">Avaa RSS-syöte selaimessa</a>`;
+                } else {
+                    rssOutput.value = '';
+                    copyBtn.disabled = true;
+                    statusDiv.innerHTML = '<span style="color: #800000;">Ohjelman tunnusta (esim. 1-4173363) ei löytynyt osoitteesta.</span>';
+                }
+            }
+
+            urlInput.addEventListener('input', updateRss);
+
+            copyBtn.addEventListener('click', () => {
+                if (!rssOutput.value) return;
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(rssOutput.value)
+                        .then(() => {
+                            statusDiv.innerHTML = '<span style="color: #006600;"><b>Kopioitu leikepöydälle!</b></span>';
+                        })
+                        .catch(() => {
+                            rssOutput.select();
+                            document.execCommand('copy');
+                            statusDiv.innerHTML = '<span style="color: #006600;"><b>Kopioitu leikepöydälle!</b></span>';
+                        });
+                } else {
+                    rssOutput.select();
+                    document.execCommand('copy');
+                    statusDiv.innerHTML = '<span style="color: #006600;"><b>Kopioitu leikepöydälle!</b></span>';
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
