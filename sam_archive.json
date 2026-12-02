@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-01",
+    "puzzle_id": "f79bd728fb83",
+    "difficulty": "Medium",
+    "flavor_text": "The criminals are under a lot of pressure",
+    "share_url": "https://cluesbysam.com/s/archive/f79bd728fb83",
+    "stats": {
+      "p1": 89024,
+      "p5": 119524,
+      "p10": 141710,
+      "p25": 190834,
+      "p50": 274645,
+      "p75": 406008,
+      "perfect_rate": 0.3364893297264803,
+      "no_hint_rate": 0.7704951908626391
+    }
+  },
+  {
     "date": "2026-11-30",
     "puzzle_id": "a45175-29507c19721d0184",
     "difficulty": "Tricky",
