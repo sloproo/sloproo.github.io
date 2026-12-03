@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-02",
+    "puzzle_id": "8e209f2afaab",
+    "difficulty": "Medium",
+    "flavor_text": "One innocent has his priorities straight",
+    "share_url": "https://cluesbysam.com/s/archive/8e209f2afaab",
+    "stats": {
+      "p1": 90921,
+      "p5": 121794,
+      "p10": 144656,
+      "p25": 195589,
+      "p50": 282696,
+      "p75": 419047,
+      "perfect_rate": 0.3659639126305793,
+      "no_hint_rate": 0.7690408357075024
+    }
+  },
+  {
     "date": "2026-12-01",
     "puzzle_id": "f79bd728fb83",
     "difficulty": "Medium",
