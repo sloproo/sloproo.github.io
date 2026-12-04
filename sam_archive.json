@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-03",
+    "puzzle_id": "7e0c6966cd79",
+    "difficulty": "Tricky",
+    "flavor_text": "The innocents call for a red alert",
+    "share_url": "https://cluesbysam.com/s/archive/7e0c6966cd79",
+    "stats": {
+      "p1": 90619,
+      "p5": 119723,
+      "p10": 141450,
+      "p25": 188911,
+      "p50": 270993,
+      "p75": 399537,
+      "perfect_rate": 0.39855155765030464,
+      "no_hint_rate": 0.7916618768440817
+    }
+  },
+  {
     "date": "2026-12-02",
     "puzzle_id": "8e209f2afaab",
     "difficulty": "Medium",
