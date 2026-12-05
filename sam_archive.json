@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-04",
+    "puzzle_id": "ca5d0dad7dcf",
+    "difficulty": "Tricky",
+    "flavor_text": "One criminal has already been to the cookie jar",
+    "share_url": "https://cluesbysam.com/s/archive/ca5d0dad7dcf",
+    "stats": {
+      "p1": 89215,
+      "p5": 117078,
+      "p10": 136879,
+      "p25": 182030,
+      "p50": 262483,
+      "p75": 397847,
+      "perfect_rate": 0.5178813329720943,
+      "no_hint_rate": 0.7970933157874366
+    }
+  },
+  {
     "date": "2026-12-03",
     "puzzle_id": "7e0c6966cd79",
     "difficulty": "Tricky",
