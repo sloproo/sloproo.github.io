@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-05",
+    "puzzle_id": "d18e2a5cc738",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals are soon rolling in dough",
+    "share_url": "https://cluesbysam.com/s/archive/d18e2a5cc738",
+    "stats": {
+      "p1": 184694,
+      "p5": 255649,
+      "p10": 303297,
+      "p25": 400441,
+      "p50": 563810,
+      "p75": 823245,
+      "perfect_rate": 0.2578893621260803,
+      "no_hint_rate": 0.5467383994620041
+    }
+  },
+  {
     "date": "2026-12-04",
     "puzzle_id": "ca5d0dad7dcf",
     "difficulty": "Tricky",
