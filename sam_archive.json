@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-06",
+    "puzzle_id": "541e814b0ddc",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals clearly went to business school",
+    "share_url": "https://cluesbysam.com/s/archive/541e814b0ddc",
+    "stats": {
+      "p1": 175998,
+      "p5": 248470,
+      "p10": 295902,
+      "p25": 394520,
+      "p50": 559058,
+      "p75": 828771,
+      "perfect_rate": 0.23282534493533966,
+      "no_hint_rate": 0.5261285515119466
+    }
+  },
+  {
     "date": "2026-12-05",
     "puzzle_id": "d18e2a5cc738",
     "difficulty": "Hard",
