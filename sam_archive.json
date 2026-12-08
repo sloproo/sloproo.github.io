@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-07",
+    "puzzle_id": "5d56203bc4f4",
+    "difficulty": "Easy",
+    "flavor_text": "The criminals missed the point",
+    "share_url": "https://cluesbysam.com/s/archive/5d56203bc4f4",
+    "stats": {
+      "p1": 84850,
+      "p5": 109632,
+      "p10": 126802,
+      "p25": 167843,
+      "p50": 245192,
+      "p75": 375135,
+      "perfect_rate": 0.47174709553882127,
+      "no_hint_rate": 0.8064367646788062
+    }
+  },
+  {
     "date": "2026-12-06",
     "puzzle_id": "541e814b0ddc",
     "difficulty": "Hard",
