@@ -9,7 +9,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mu:#9aa7b6;--bd:#2f3946;--ac:#7fa8ee;--ok:#5fd29a;--bad:#ff8a80;--hd:#243044;--hl:#3a2e22;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:16px}
+main{max-width:1200px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
 .sub{color:var(--mu);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
@@ -34,24 +34,30 @@ svg{width:100%;height:auto;display:block}
 td input{width:74px;margin:0;padding:3px 6px;text-align:right;font-size:13px}
 button.sm{padding:6px 12px;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;cursor:pointer;margin-bottom:10px}
 tr.hl td{background:var(--hl)}td input.dt{width:130px}.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.two .tw{max-height:60vh;overflow:auto}.two table{min-width:0}td.l{text-align:left}
+.g4{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}.col{display:flex;flex-direction:column;gap:12px;padding-top:10px;border-top:3px solid var(--bd)}.col.old{border-top-color:var(--mu)}.col.new{border-top-color:var(--ac)}.col h3{font-size:14px;margin:0}.col.new h3{color:var(--ac)}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}}@media (max-width:520px){.g4{grid-template-columns:1fr}}
 </style></head><body><main>
 <h1>Asuntolainan koronvaihdon vertailu</h1>
 <p class="sub">Korko lasketaan tosiasiallisilla päivillä, ja kesken jakson osuva koronmuutos jaetaan kahtia. Eräpäivä on kuukauden viimeinen päivä.</p>
 <div class="tabs"><button id="t1" class="on">Vertailu</button><button id="t2">Kuukausierittely</button><button id="t3">Koronmuutokset</button></div>
-<div class="card"><h2>Syötteet</h2><div class="grid" id="in">
+<div class="card"><h2>Syötteet</h2><div class="g4" id="in">
+<div class="col"><h3>Laina</h3>
 <label>Lainapääoma laskennan alkupäivänä (€)<input id="L" inputmode="decimal" value="200000"></label>
 <label>Laina-aikaa jäljellä (vuotta, 1–30)<input id="Y" inputmode="numeric" value="20"></label>
-<label>Päivälaskenta<select id="B"><option value="360">360 päivää (kalliimpi)</option><option value="365">365 päivää</option></select></label>
+<label>Päivälaskenta<select id="B"><option value="360">360 päivää (kalliimpi)</option><option value="365">365 päivää</option></select></label></div>
+<div class="col"><h3>Päivämäärät</h3>
 <label>Lainan alkupäivä<input id="ls" type="date" value="2021-10-10"></label>
 <label>Laskennan alkupäivä (viimeisin korontarkistus)<input id="st" type="date" value="2026-10-10"></label>
-<label>Koronvaihdon voimaantulopäivä (arvio)<input id="cg" type="date" value="2026-12-01"></label>
-<label>Vanha viitekorko (%)<input id="o1" inputmode="decimal" value="3,191"></label>
-<label>Vanha marginaali (%)<input id="m1" inputmode="decimal" value="0,47"></label>
-<label>Uusi viitekorko, 3 kk euribor (%) – esimerkkiarvo, tarkista<input id="o2" inputmode="decimal" value="2,8"></label>
-<label>Uusi marginaali (%)<input id="m2" inputmode="decimal" value="0,47"></label>
-<label>Koronvaihdon kertamaksu (€)<input id="fee" inputmode="decimal" value="0"></label>
-<label>Vanhan koron tarkistusväli (kk)<input id="i1" inputmode="numeric" value="12"></label>
-<label>Uuden koron tarkistusväli (kk)<input id="i2" inputmode="numeric" value="3"></label>
+<label>Koronvaihdon voimaantulopäivä (arvio)<input id="cg" type="date" value="2026-12-01"></label></div>
+<div class="col old"><h3>Vanha laina (12 kk euribor)</h3>
+<label>Viitekorko (%)<input id="o1" inputmode="decimal" value="3,191"></label>
+<label>Marginaali (%)<input id="m1" inputmode="decimal" value="0,47"></label>
+<label>Koron tarkistusväli (kk)<input id="i1" inputmode="numeric" value="12"></label></div>
+<div class="col new"><h3>Uusi laina (3 kk euribor)</h3>
+<label>Viitekorko (%) – esimerkkiarvo, tarkista<input id="o2" inputmode="decimal" value="2,8"></label>
+<label>Marginaali (%)<input id="m2" inputmode="decimal" value="0,47"></label>
+<label>Koron tarkistusväli (kk)<input id="i2" inputmode="numeric" value="3"></label>
+<label>Koronvaihdon kertamaksu (€)<input id="fee" inputmode="decimal" value="0"></label></div>
 </div></div>
 <div id="p1"><div class="card"><h2>Yhteenveto</h2><div class="row2" id="sum"></div></div>
 <div class="card"><h2>Korkosäästö vuosittain</h2><div id="chart"></div></div>
