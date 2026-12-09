@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asuntolainan koronvaihdon vertailu (päivämääräankkuroitu)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mu:#5d6b7c;--bd:#dde2e8;--ac:#1f4e9c;--ok:#1a7f4b;--bad:#b3261e;--hd:#e8eef8;--hl:#fdeee0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mu:#9aa7b6;--bd:#2f3946;--ac:#7fa8ee;--ok:#5fd29a;--bad:#ff8a80;--hd:#243044;--hl:#3a2e22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mu:#9aa7b6;--bd:#2f3946;--ac:#7fa8ee;--ok:#5fd29a;--bad:#ff8a80;--hd:#243044;--hl:#3a2e22;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:block;font-size:13px;color:var(--mu)}
+input,select{width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+.k{font-size:13px;color:var(--mu)}.v{font-size:22px;font-weight:650}
+.row2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sav{color:var(--ok)}.neg{color:var(--bad)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{background:var(--hd);font-weight:600}th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:700;background:var(--hd)}
+.g1{border-left:2px solid var(--bd)}
+svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--mu)}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1;padding:10px;font:inherit;font-weight:600;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.hid{display:none}.tw.tall{max-height:70vh;overflow:auto}
+.tall thead th{position:sticky;background:var(--hd);height:30px;box-sizing:border-box}.tall tr.h1 th{top:0}.tall tr.h2 th{top:30px}
+td input{width:74px;margin:0;padding:3px 6px;text-align:right;font-size:13px}
+button.sm{padding:6px 12px;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;cursor:pointer;margin-bottom:10px}
+tr.hl td{background:var(--hl)}td input.dt{width:130px}.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.two .tw{max-height:60vh;overflow:auto}.two table{min-width:0}td.l{text-align:left}
+.g4{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}.col{display:flex;flex-direction:column;gap:12px;padding-top:10px;border-top:3px solid var(--bd)}.col.old{border-top-color:var(--mu)}.col.new{border-top-color:var(--ac)}.col h3{font-size:14px;margin:0}.col.new h3{color:var(--ac)}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}}@media (max-width:520px){.g4{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Asuntolainan koronvaihdon vertailu</h1>
+<p class="sub">Korko lasketaan tosiasiallisilla päivillä, ja kesken jakson osuva koronmuutos jaetaan kahtia. Eräpäivä on kuukauden viimeinen päivä.</p>
+<div class="tabs"><button id="t1" class="on">Vertailu</button><button id="t2">Kuukausierittely</button><button id="t3">Koronmuutokset</button></div>
+<div class="card"><h2>Syötteet</h2><div class="g4" id="in">
+<div class="col"><h3>Laina</h3>
+<label>Lainapääoma laskennan alkupäivänä (€)<input id="L" inputmode="decimal" value="200000"></label>
+<label>Laina-aikaa jäljellä (vuotta, 1–30)<input id="Y" inputmode="numeric" value="20"></label>
+<label>Päivälaskenta<select id="B"><option value="360">360 päivää (kalliimpi)</option><option value="365">365 päivää</option></select></label></div>
+<div class="col"><h3>Päivämäärät</h3>
+<label>Lainan alkupäivä<input id="ls" type="date" value="2021-10-10"></label>
+<label>Laskennan alkupäivä (viimeisin korontarkistus)<input id="st" type="date" value="2026-10-10"></label>
+<label>Koronvaihdon voimaantulopäivä (arvio)<input id="cg" type="date" value="2026-12-01"></label></div>
+<div class="col old"><h3>Vanha laina (12 kk euribor)</h3>
+<label>Viitekorko (%)<input id="o1" inputmode="decimal" value="3,191"></label>
+<label>Marginaali (%)<input id="m1" inputmode="decimal" value="0,47"></label>
+<label>Koron tarkistusväli (kk)<input id="i1" inputmode="numeric" value="12"></label></div>
+<div class="col new"><h3>Uusi laina (3 kk euribor)</h3>
+<label>Viitekorko (%) – esimerkkiarvo, tarkista<input id="o2" inputmode="decimal" value="2,8"></label>
+<label>Marginaali (%)<input id="m2" inputmode="decimal" value="0,47"></label>
+<label>Koron tarkistusväli (kk)<input id="i2" inputmode="numeric" value="3"></label>
+<label>Koronvaihdon kertamaksu (€)<input id="fee" inputmode="decimal" value="0"></label></div>
+</div></div>
+<div id="p1"><div class="card"><h2>Yhteenveto</h2><div class="row2" id="sum"></div></div>
+<div class="card"><h2>Korkosäästö vuosittain</h2><div id="chart"></div></div>
+<div class="card"><h2>Vuosittainen vertailu (kalenterivuosi eräpäivän mukaan)</h2><div class="tw"><table id="tb"></table></div></div></div>
+<div id="p2" class="hid"><div class="card"><h2>Kuukausierittely</h2><p class="note">Korostetut rivit: korko muuttuu kesken jakson (näytetään korko alussa → lopussa). Koronmuutokset kirjataan välilehdellä Koronmuutokset.</p><div class="tw tall"><table id="mb"></table></div></div></div>
+<div id="p3" class="hid"><p class="note">Tarkistuspäivät muodostuvat automaattisesti. Kirjaa keltaiseen kenttään uusi viitekorko ja/tai marginaali (%), esim. 3,4. Tyhjä = ennallaan. Muutoskuukauden korko jaetaan päivien mukaan kahteen osaan.</p>
+<div class="two" id="ev"><div class="card"><h2>Vanha korko</h2><div class="tw"><table id="e0"></table></div></div><div class="card"><h2>Uusi korko</h2><div class="tw"><table id="e1"></table></div></div></div>
+<div class="card"><h2>Omat muutokset (esim. neuvoteltu marginaalimuutos)</h2><div class="two">
+<div><b>Vanha korko</b><table><tbody><tr><td class="l"><input class="dt cd" type="date" data-s="0"></td><td><input class="co" data-s="0" placeholder="viitekorko %" inputmode="decimal"></td><td><input class="cm" data-s="0" placeholder="marginaali %" inputmode="decimal"></td></tr><tr><td class="l"><input class="dt cd" type="date" data-s="0"></td><td><input class="co" data-s="0" placeholder="viitekorko %" inputmode="decimal"></td><td><input class="cm" data-s="0" placeholder="marginaali %" inputmode="decimal"></td></tr><tr><td class="l"><input class="dt cd" type="date" data-s="0"></td><td><input class="co" data-s="0" placeholder="viitekorko %" inputmode="decimal"></td><td><input class="cm" data-s="0" placeholder="marginaali %" inputmode="decimal"></td></tr></tbody></table></div><div><b>Uusi korko</b><table><tbody><tr><td class="l"><input class="dt cd" type="date" data-s="1"></td><td><input class="co" data-s="1" placeholder="viitekorko %" inputmode="decimal"></td><td><input class="cm" data-s="1" placeholder="marginaali %" inputmode="decimal"></td></tr><tr><td class="l"><input class="dt cd" type="date" data-s="1"></td><td><input class="co" data-s="1" placeholder="viitekorko %" inputmode="decimal"></td><td><input class="cm" data-s="1" placeholder="marginaali %" inputmode="decimal"></td></tr><tr><td class="l"><input class="dt cd" type="date" data-s="1"></td><td><input class="co" data-s="1" placeholder="viitekorko %" inputmode="decimal"></td><td><input class="cm" data-s="1" placeholder="marginaali %" inputmode="decimal"></td></tr></tbody></table></div>
+</div></div></div>
+<p class="note">Oletukset: viitekorko pysyy samana, ellet kirjaa muutoksia. Kuukausierä pysyy samana korkojaksojen välillä ja lasketaan uudelleen jäljellä olevalle velalle ja ajalle aina, kun korko muuttuu (korko 365/360-kertoimella). ASP- ja lisälaina on käsitelty yhtenä lainana samalla marginaalilla. Pankin oma laskelma voi poiketa senteissä.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),DAY=864e5;
+const sv=x=>{x=String(x).trim().replace(/\s/g,"").replace(",",".");const v=parseFloat(x);return x!==""&&isFinite(v)?v:null};
+const num=id=>sv($(id).value)??0;
+const eur=(x,d=0)=>x.toLocaleString("fi-FI",{minimumFractionDigits:d,maximumFractionDigits:d})+"\u00a0€";
+const pc=x=>x.toLocaleString("fi-FI",{minimumFractionDigits:3,maximumFractionDigits:3})+"\u00a0%";
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)};
+const fd=t=>{const d=new Date(t);return d.getUTCDate()+"."+(d.getUTCMonth()+1)+"."+d.getUTCFullYear()};
+const edate=(t,k)=>{const d=new Date(t),y=d.getUTCFullYear(),m=d.getUTCMonth()+k,last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Date.UTC(y,m,Math.min(d.getUTCDate(),last))};
+const eom=(t,k)=>{const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k+1,0)};
+const vals={};let evKey="";
+function cfg(){const Y=Math.min(30,Math.max(1,Math.round(num("Y"))));
+  return{L:Math.max(0,num("L")),Y,N:Y*12,B:+$("B").value,fee:num("fee"),ls:pd($("ls").value),st:pd($("st").value),cg:pd($("cg").value),o1:num("o1"),m1:num("m1"),o2:num("o2"),m2:num("m2"),i1:Math.max(1,Math.round(num("i1"))||12),i2:Math.max(1,Math.round(num("i2"))||3)}}
+function autoDates(s,c){const end=eom(c.st,c.N-1),out=[];
+  if(s===0){const a=new Date(c.st),b=new Date(c.ls);const mo=(a.getUTCFullYear()-b.getUTCFullYear())*12+a.getUTCMonth()-b.getUTCMonth()-(a.getUTCDate()<b.getUTCDate()?1:0);
+    for(let k=Math.floor(mo/c.i1)+1;;k++){const t=edate(c.ls,c.i1*k);if(t>end||out.length>130)break;out.push(t)}}
+  else{out.push(c.cg);for(let k=1;;k++){const t=edate(c.cg,c.i2*k);if(t>end||out.length>130)break;out.push(t)}}
+  return out}
+function events(s,c){const ev=[{t:c.st,o:c.o1,m:c.m1}];
+  autoDates(s,c).forEach((t,i)=>{let o=null,m=null;
+    if(s===1&&i===0){o=c.o2;m=c.m2}else{const v=vals[s+"|"+t];if(v){o=sv(v.o);m=sv(v.m)}}
+    ev.push({t,o,m})});
+  document.querySelectorAll(".cd").forEach(e=>{if(+e.dataset.s!==s)return;const r=e.closest("tr"),t=pd(e.value);if(t===null||t<=c.st)return;
+    const o=sv(r.querySelector(".co").value),m=sv(r.querySelector(".cm").value);if(o!==null||m!==null)ev.push({t,o,m})});
+  ev.sort((a,b)=>a.t-b.t);let eo=0,em=0;ev.forEach(e=>{if(e.o!==null)eo=e.o;if(e.m!==null)em=e.m;e.tot=eo+em});return ev}
+const at=(ev,t)=>{let r=ev[0];for(const e of ev){if(e.t<=t)r=e;else break}return r};
+function sim(s,c){const ev=events(s,c),k=c.B==360?365/360:1,rows=[];let bal=c.L,d0=c.st,pmt=0,prev=null;
+  for(let m=1;m<=c.N;m++){const d1=eom(c.st,m-1),A=at(ev,d0).tot,E=at(ev,d1),rB=E.tot,split=E.t>d0;
+    const dA=split?(E.t-d0)/DAY:0,dB=(d1-(split?E.t:d0))/DAY,i=bal*(A*dA+rB*dB)/100/c.B;
+    if(m===c.N)pmt=bal+i;else if(m===1||rB!==prev){const r=rB/100*k/12,n=c.N-m+1;pmt=r===0?bal/n:bal*r/(1-Math.pow(1+r,-n))}
+    prev=rB;const p=pmt-i;rows.push({d1,rA:A,rB,split,i,p,pmt,b1:Math.max(0,bal-p)});bal-=p;d0=d1}
+  return rows}
+function buildEv(c){const key=[c.st,c.ls,c.cg,c.N,c.i1,c.i2].join();if(key===evKey)return;evKey=key;
+  for(let s=0;s<2;s++){let h='<thead><tr><th>Päivämäärä</th><th>Viitekorko %</th><th>Marginaali %</th></tr></thead><tbody>';
+    h+=`<tr><td class="l">${fd(c.st)} (alku)</td><td>${pc(c.o1)}</td><td>${pc(c.m1)}</td></tr>`;
+    autoDates(s,c).forEach((t,i)=>{if(s===1&&i===0){h+=`<tr><td class="l">${fd(t)} (koronvaihto)</td><td>${pc(c.o2)}</td><td>${pc(c.m2)}</td></tr>`;return}
+      const v=vals[s+"|"+t]||{o:"",m:""};h+=`<tr><td class="l">${fd(t)}</td><td><input data-k="${s}|${t}" data-f="o" value="${v.o}" placeholder="–" inputmode="decimal"></td><td><input data-k="${s}|${t}" data-f="m" value="${v.m}" placeholder="–" inputmode="decimal"></td></tr>`});
+    $("e"+s).innerHTML=h+"</tbody>"}}
+function run(){const c=cfg();if(c.st===null||c.ls===null||c.cg===null)return;buildEv(c);
+  const A=sim(0,c),Bm=sim(1,c),cls=x=>x>=0?"sav":"neg";
+  const sumk=(r,k)=>r.reduce((s,x)=>s+x[k],0),ia=sumk(A,"i"),ib=sumk(Bm,"i"),net=ia-ib-c.fee;
+  let j=A.findIndex(x=>x.d1>=c.cg);if(j<0)j=A.length-1;
+  const box=(k,v,q="")=>`<div><div class="k">${k}</div><div class="v ${q}">${v}</div></div>`;
+  $("sum").innerHTML=box("Kuukausierä alussa, vanha",eur(A[0].pmt,2))+box("Kuukausierä koronvaihdon jälkeen, vanha",eur(A[j].pmt,2))+box("Kuukausierä koronvaihdon jälkeen, uusi",eur(Bm[j].pmt,2))+
+    box("Säästö kuukaudessa koronvaihdon jälkeen",eur(A[j].pmt-Bm[j].pmt,2),cls(A[j].pmt-Bm[j].pmt))+box("Korot yhteensä, vanha / uusi",eur(ia)+" / "+eur(ib))+box("Korkosäästö koko ajalta",eur(ia-ib),cls(ia-ib))+
+    box("Maksut yhteensä, vanha / uusi",eur(c.L+ia)+" / "+eur(c.L+ib))+box("Nettosäästö (miinus kertamaksu)",eur(net),cls(net));
+  // monthly
+  let h=`<thead><tr class="h1"><th rowspan="2">Kk</th><th rowspan="2">Eräpäivä</th><th colspan="5" class="g1">Vanha korko</th><th colspan="5" class="g1">Uusi korko</th><th rowspan="2" class="g1">Erä-ero</th></tr><tr class="h2">`+"<th class=\"g1\">Korko</th><th>Korko €</th><th>Lyhennys €</th><th>Erä €</th><th>Velka</th>".repeat(2)+"</tr></thead><tbody>";
+  const rt=x=>x.split?pc(x.rA)+" → "+pc(x.rB):pc(x.rB);
+  A.forEach((a,k)=>{const b=Bm[k],d=a.pmt-b.pmt;h+=`<tr class="${a.split||b.split?"hl":""}"><td>${k+1}</td><td>${fd(a.d1)}</td>`+[a,b].map(x=>`<td class="g1">${rt(x)}</td><td>${eur(x.i,2)}</td><td>${eur(x.p,2)}</td><td>${eur(x.pmt,2)}</td><td>${eur(x.b1)}</td>`).join("")+`<td class="g1 ${cls(d)}">${eur(d,2)}</td></tr>`});
+  $("mb").innerHTML=h+"</tbody>";
+  // yearly
+  const Y={};[A,Bm].forEach((r,s)=>r.forEach(x=>{const y=new Date(x.d1).getUTCFullYear(),o=Y[y]=Y[y]||[{i:0,p:0},{i:0,p:0}];o[s].i+=x.i;o[s].p+=x.p}));
+  let t=`<thead><tr><th rowspan="2">Vuosi</th><th colspan="3" class="g1">Vanha korko</th><th colspan="3" class="g1">Uusi korko</th><th colspan="3" class="g1">Ero (vanha − uusi)</th></tr><tr><th class="g1">Korko</th><th>Lyhennys</th><th>Yhteensä</th><th class="g1">Korko</th><th>Lyhennys</th><th>Yhteensä</th><th class="g1">Korkoero</th><th>Maksuero</th><th>Kumulatiivinen</th></tr></thead><tbody>`;
+  let cum=0;const diffs=[];Object.keys(Y).forEach(y=>{const[a,b]=Y[y],ta=a.i+a.p,tb=b.i+b.p,di=a.i-b.i,dt=ta-tb;cum+=dt;diffs.push([y,di]);
+    t+=`<tr><td>${y}</td><td class="g1">${eur(a.i)}</td><td>${eur(a.p)}</td><td>${eur(ta)}</td><td class="g1">${eur(b.i)}</td><td>${eur(b.p)}</td><td>${eur(tb)}</td><td class="g1 ${cls(di)}">${eur(di)}</td><td class="${cls(dt)}">${eur(dt)}</td><td class="${cls(cum)}">${eur(cum)}</td></tr>`});
+  t+=`</tbody><tfoot><tr><td>Yhteensä</td><td class="g1">${eur(ia)}</td><td>${eur(c.L)}</td><td>${eur(c.L+ia)}</td><td class="g1">${eur(ib)}</td><td>${eur(c.L)}</td><td>${eur(c.L+ib)}</td><td class="g1">${eur(ia-ib)}</td><td>${eur(ia-ib)}</td><td>${eur(ia-ib)}</td></tr></tfoot>`;
+  $("tb").innerHTML=t;
+  const W=700,H=200,pad=30,mx=Math.max(1,...diffs.map(d=>Math.abs(d[1]))),bw=(W-pad)/diffs.length,z0=H/2;
+  let g=`<svg viewBox="0 0 ${W} ${H+20}" role="img" aria-label="Korkosäästö vuosittain"><line x1="${pad}" x2="${W}" y1="${z0}" y2="${z0}" stroke="var(--bd)"/>`;
+  diffs.forEach(([y,d],k)=>{const hh=Math.abs(d)/mx*(H/2-14),x=pad+k*bw+bw*.15;
+    g+=`<rect x="${x}" y="${d>=0?z0-hh:z0}" width="${bw*.7}" height="${hh}" fill="${d>=0?"var(--ok)":"var(--bad)"}" rx="2"><title>${y}: ${eur(d)}</title></rect><text x="${x+bw*.35}" y="${H+14}" font-size="9" text-anchor="middle" fill="var(--mu)">${String(y).slice(2)}</text>`});
+  $("chart").innerHTML=g+`<text x="${pad-4}" y="12" font-size="10" text-anchor="end" fill="var(--mu)">${eur(mx)}</text></svg>`}
+document.querySelectorAll("#in input,#in select,.cd,.co,.cm").forEach(e=>e.addEventListener("input",run));
+$("ev").addEventListener("input",e=>{const q=e.target;if(!q.dataset.k)return;const v=vals[q.dataset.k]=vals[q.dataset.k]||{o:"",m:""};v[q.dataset.f]=q.value;run()});
+const tab=n=>[1,2,3].forEach(i=>{$("p"+i).classList.toggle("hid",i!==n);$("t"+i).classList.toggle("on",i===n)});
+[1,2,3].forEach(i=>$("t"+i).onclick=()=>tab(i));
+run();
+</script></body></html>
