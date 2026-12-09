@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-08",
+    "puzzle_id": "e92e97c28f6a",
+    "difficulty": "Medium",
+    "flavor_text": "One innocent is missing his Last Christmas",
+    "share_url": "https://cluesbysam.com/s/archive/e92e97c28f6a",
+    "stats": {
+      "p1": 80378,
+      "p5": 104227,
+      "p10": 121197,
+      "p25": 160724,
+      "p50": 233252,
+      "p75": 353090,
+      "perfect_rate": 0.4860946801119186,
+      "no_hint_rate": 0.7876175990085066
+    }
+  },
+  {
     "date": "2026-12-07",
     "puzzle_id": "5d56203bc4f4",
     "difficulty": "Easy",
