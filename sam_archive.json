@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-09",
+    "puzzle_id": "e189c6d3f102",
+    "difficulty": "Medium",
+    "flavor_text": "The innocents lost the game",
+    "share_url": "https://cluesbysam.com/s/archive/e189c6d3f102",
+    "stats": {
+      "p1": 101561,
+      "p5": 133686,
+      "p10": 157903,
+      "p25": 215901,
+      "p50": 320586,
+      "p75": 482376,
+      "perfect_rate": 0.4917544131310003,
+      "no_hint_rate": 0.7670331371941778
+    }
+  },
+  {
     "date": "2026-12-08",
     "puzzle_id": "e92e97c28f6a",
     "difficulty": "Medium",
