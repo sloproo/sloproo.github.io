@@ -12,7 +12,17 @@
 :root[data-theme="dark"]{--bg:#17181b;--fg:#eee;--muted:#9a9a9a;--card:#222428;--line:#4a4c52}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line)}
+header{border-bottom:1px solid var(--line)}
+#panel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .25s ease}
+header.collapsed #panel{grid-template-rows:0fr}
+#panelIn{overflow:hidden;min-height:0}
+.row{padding:10px 16px 4px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#handle{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:26px;cursor:pointer;touch-action:none;user-select:none;color:var(--muted);font-size:13px}
+#handle i{display:block;width:40px;height:4px;border-radius:2px;background:var(--line)}
+header:not(.collapsed) #handle span{display:none}
+#prog,#handle span{position:absolute;top:50%;transform:translateY(-50%)}
+#prog{left:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}
+#handle span{right:16px}
 h1{font-size:17px;margin:0}
 button,input[type=text]{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 button{cursor:pointer;padding:6px 14px}
@@ -29,6 +39,7 @@ main{padding:14px 16px 0}
 </head>
 <body>
 <header>
+<div id="panel"><div id="panelIn"><div class="row">
 <h1>Kasvava laatikkojono</h1>
 <label>Aloitussana <input id="word" type="text" value="pyrhönen" size="12" maxlength="120" autocomplete="off"></label>
 <label>Pituus <input id="len" type="text" inputmode="numeric" value="1000" size="7" autocomplete="off"></label>
@@ -37,6 +48,8 @@ main{padding:14px 16px 0}
 <label>Nopeus <input id="spd" type="range" min="0.5" max="20" step="0.5" value="2"></label>
 <label>Laatikon koko <input id="size" type="range" min="10" max="64" step="1" value="38"></label>
 <div id="status"></div>
+</div></div></div>
+<div id="handle" role="button" tabindex="0" aria-expanded="true" aria-label="Näytä tai piilota asetukset"><b id="prog"></b><i></i><span>Asetukset</span></div>
 </header>
 <main><div id="stage"><div class="gap" id="gap"></div></div></main>
 <script>
@@ -189,6 +202,18 @@ document.documentElement.style.setProperty('--sp',speed());
 function setSize(v){SIZE=+v;CELL=SIZE+Math.max(3,Math.round(SIZE*.16));const r=document.documentElement.style;r.setProperty('--bs',SIZE+'px');r.setProperty('--cs',CELL+'px');}
 $('size').oninput=()=>{setSize($('size').value);if(!cur)return;metrics();if(!busy)applyLayout(buildLayout(cur.n,cur.len,cur.wn));};
 $('size').value=SIZE;setSize(SIZE);
+const hdr=document.querySelector('header'),handle=$('handle');
+function setCollapsed(c){
+  hdr.classList.toggle('collapsed',c);handle.setAttribute('aria-expanded',String(!c));
+  setTimeout(()=>{metrics();if(cur&&!busy)applyLayout(buildLayout(cur.n,cur.len,cur.wn));},300);
+}
+let dragY=null,moved=false;
+handle.addEventListener('pointerdown',e=>{dragY=e.clientY;moved=false;handle.setPointerCapture(e.pointerId);});
+handle.addEventListener('pointermove',e=>{if(dragY==null)return;const dy=e.clientY-dragY;if(Math.abs(dy)>24){moved=true;setCollapsed(dy<0);dragY=e.clientY;}});
+handle.addEventListener('pointerup',()=>{if(dragY!=null&&!moved)setCollapsed(!hdr.classList.contains('collapsed'));dragY=null;});
+handle.addEventListener('pointercancel',()=>{dragY=null;});
+setInterval(()=>{$('prog').textContent=fmt(L.length)+' / '+fmt(target);},150);
+handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setCollapsed(!hdr.classList.contains('collapsed'));}});
 main();
 </script>
 </body>
