@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kasvava laatikkojono</title>
+<meta name="claude:search" content="Animaatio, jossa aloitussanan kirjaimet ovat värillisiä laatikoita. Askeleella n kopioidaan paikasta n alkaen n laatikkoa käänteisessä järjestyksessä jonon perälle kaaressa lentäen, kunnes jono on käyttäjän antaman mittainen. Pitkässä jonossa alkupää kelautuu vasemmalle ja keskeltä näkyy [...] -katkos.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f5f1;--fg:#222;--muted:#666;--card:#fff;--line:#c9c6bd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--fg:#eee;--muted:#9a9a9a;--card:#222428;--line:#4a4c52}}
+:root[data-theme="dark"]{--bg:#17181b;--fg:#eee;--muted:#9a9a9a;--card:#222428;--line:#4a4c52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0}
+button,input[type=text]{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button{cursor:pointer;padding:6px 14px}
+label{color:var(--muted);font-size:14px;display:flex;gap:6px;align-items:center}
+#status{flex:1 1 100%;color:var(--muted);font-size:14px;min-height:1.3em}
+main{padding:14px 16px 0}
+#stage{position:relative;width:100%;overflow:hidden}
+.box{position:absolute;left:0;top:0;width:var(--bs,38px);height:var(--bs,38px);border-radius:calc(var(--bs,38px)*.18);display:flex;align-items:center;justify-content:center;font:700 calc(var(--bs,38px)*.52) system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 1px 3px rgba(0,0,0,.25);will-change:transform;transition:transform calc(450ms / var(--sp,1)) ease,opacity calc(300ms / var(--sp,1)) ease}
+.box.src{outline:3px solid var(--fg)}
+.box.fly{z-index:20;transition:none!important;box-shadow:0 8px 14px rgba(0,0,0,.3)}
+.box.ph{border:2px dashed var(--line);background:transparent;box-shadow:none}
+.gap{position:absolute;left:0;width:100%;height:var(--cs,44px);display:none;align-items:center;justify-content:center;color:var(--muted);font:600 16px ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<header>
+<h1>Kasvava laatikkojono</h1>
+<label>Aloitussana <input id="word" type="text" value="pyrhönen" size="12" maxlength="120" autocomplete="off"></label>
+<label>Pituus <input id="len" type="text" inputmode="numeric" value="1000" size="7" autocomplete="off"></label>
+<button id="start">Käynnistä</button>
+<button id="go">Tauko</button>
+<label>Nopeus <input id="spd" type="range" min="0.5" max="20" step="0.5" value="2"></label>
+<label>Laatikon koko <input id="size" type="range" min="10" max="64" step="1" value="38"></label>
+<div id="status"></div>
+</header>
+<main><div id="stage"><div class="gap" id="gap"></div></div></main>
+<script>
+let SIZE=innerWidth<520?30:38,CELL=SIZE+Math.max(3,Math.round(SIZE*.16));
+const $=id=>document.getElementById(id);
+const stage=$('stage'),gap=$('gap'),status=$('status'),go=$('go'),spd=$('spd');
+let L=[],Hh=[],els=new Map(),ph=new Map(),cols=2,H=5,paused=false,run=0,busy=false,cur=null,n=1,off=0,idle=true,target=1000;
+const speed=()=>+spd.value;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms/speed()));
+const T=(el,x,y)=>el.style.transform=`translate(${x}px,${y}px)`;
+const fmt=n=>n.toLocaleString('fi');
+async function gate(id){while(paused&&id===run)await new Promise(r=>setTimeout(r,80));}
+
+function metrics(){
+  cols=Math.max(2,Math.floor(stage.clientWidth/CELL));
+  const top=stage.getBoundingClientRect().top+scrollY;
+  H=Math.max(5,Math.floor((innerHeight-top-24)/CELL));
+  stage.style.height=H*CELL+'px';
+}
+function mk(letter,hue,p,cls,fade){
+  const el=document.createElement('div');
+  el.className='box '+(cls||'');el.textContent=letter;
+  if(hue!=null)el.style.background=`hsl(${hue} 65% 46%)`;
+  el.style.transition='none';T(el,p.x,p.y);
+  if(fade)el.style.opacity=0;
+  stage.appendChild(el);el.offsetWidth;
+  el.style.transition='';if(fade)el.style.opacity='';
+  el._x=p.x;el._y=p.y;return el;
+}
+function move(el,p){
+  const dx=p.x-el._x,dy=p.y-el._y;
+  if(!dx&&!dy)return;
+  el._x=p.x;el._y=p.y;
+  if(Math.abs(dx)>CELL*1.5){
+    el.style.opacity=0;
+    setTimeout(()=>{el.style.transition='none';T(el,p.x,p.y);el.offsetWidth;el.style.transition='';el.style.opacity='';},220/speed());
+  }else T(el,p.x,p.y);
+}
+function buildLayout(n,len,wn){
+  const total=len+wn;
+  if(Math.ceil(total/cols)<=H){
+    return{full:true,hs:0,ranges:[[0,len]],
+      pos:i=>({x:(i%cols)*CELL,y:Math.floor(i/cols)*CELL,vis:true}),gapPos:()=>({x:0,y:0})};
+  }
+  const hr=Math.floor((H-1)/2),tr=H-1-hr,hs=n-1;
+  const lastRow=Math.floor((total-1)/cols),row0=Math.max(0,lastRow-tr+1),tailStart=row0*cols;
+  const headEnd=Math.max(hs,Math.min(hs+hr*cols,tailStart,len));
+  return{full:false,hs,hr,tailStart,headEnd,ranges:[[hs,headEnd],[tailStart,len]],
+    pos(i){
+      if(i>=tailStart&&i<total)return{x:(i%cols)*CELL,y:(hr+1+Math.floor(i/cols)-row0)*CELL,vis:true};
+      if(i>=hs&&i<headEnd){const d=i-hs;return{x:(d%cols)*CELL,y:Math.floor(d/cols)*CELL,vis:true};}
+      return{vis:false};
+    },
+    gapPos:i=>({x:(i%cols)*CELL,y:hr*CELL})};
+}
+function applyLayout(lay){
+  const want=new Set();
+  for(const [a,b] of lay.ranges)for(let i=a;i<b;i++){
+    want.add(i);const p=lay.pos(i);let el=els.get(i);
+    if(!el){el=mk(L[i],Hh[i],p,'',true);els.set(i,el);}else move(el,p);
+  }
+  for(const [i,el] of [...els]){
+    if(want.has(i))continue;els.delete(i);
+    if(!lay.full&&i<lay.hs){T(el,-CELL,el._y);setTimeout(()=>el.remove(),560/speed()+60);}
+    else{el.style.opacity=0;setTimeout(()=>el.remove(),400/speed()+60);}
+  }
+  if(lay.full)gap.style.display='none';
+  else{
+    gap.style.display='flex';gap.style.top=lay.hr*CELL+'px';
+    const hid=Math.max(0,lay.tailStart-lay.headEnd);
+    gap.textContent='[ … ]'+(hid?'  '+fmt(hid)+' laatikkoa välissä':'');
+  }
+}
+function fly(el,a,b,dur){
+  return new Promise(res=>{
+    const want=60+Math.min(110,Math.hypot(b.x-a.x,b.y-a.y)*.12),maxY=stage.clientHeight-SIZE,down=maxY-Math.max(a.y,b.y),up=Math.min(a.y,b.y);
+    const arc=down>=24?Math.min(want,down):up>=24?-Math.min(want,up):0;
+    el.classList.add('fly');const t0=performance.now();
+    (function f(now){
+      const t=Math.min(1,(now-t0)*speed()/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      const x=a.x+(b.x-a.x)*e,y=a.y+(b.y-a.y)*e+arc*Math.sin(Math.PI*t);
+      el.style.transform=`translate(${x}px,${y}px) scale(${1+.25*Math.sin(Math.PI*t)})`;
+      if(t<1)requestAnimationFrame(f);else{el.classList.remove('fly');el._x=b.x;el._y=b.y;res();}
+    })(t0);
+  });
+}
+async function main(){
+  const id=++run;paused=false;busy=false;idle=false;go.textContent='Tauko';
+  let word=Array.from($('word').value.replace(/\s+/g,'')).slice(0,120);
+  if(!word.length)word=Array.from('pyrhönen');
+  let t0=parseInt($('len').value.replace(/\D/g,''),10);
+  target=Math.min(t0||1000,100000);
+  $('word').value=word.join('');$('len').value=target;
+  els.forEach(e=>e.remove());ph.forEach(e=>e.remove());els.clear();ph.clear();
+  L=word.slice();Hh=word.map((_,i)=>(i*137.508+20)%360);
+  metrics();
+  n=1;off=0;cur={n,len:L.length,wn:0};
+  applyLayout(buildLayout(n,L.length,0));
+  status.textContent=`Aloitus: ${L.length} laatikkoa, tavoite ${fmt(target)}`;
+  await sleep(900);
+  await grow(id);
+}
+async function grow(id){
+  idle=false;
+  while(L.length<target){
+    if(id!==run)return;
+    const len=L.length,srcIdx=[];
+    for(let i=n-1;i<=2*n-2&&i<len;i++)srcIdx.push(i);
+    if(!srcIdx.length)break;
+    const wn=Math.min(srcIdx.length-off,target-len);
+    metrics();const lay=buildLayout(n,len,wn);cur={n,len,wn};
+    applyLayout(lay);
+    status.textContent=`Askel ${n}: luetaan paikat ${n}–${n+srcIdx.length-1} ja kopioidaan käänteisessä järjestyksessä loppuun · ${fmt(len)} → ${fmt(len+wn)} / ${fmt(target)}`+(lay.full?'':` · vasemmalla piilossa ${fmt(lay.hs)}`);
+    await gate(id);await sleep(750);if(id!==run)return;
+    srcIdx.forEach(i=>{const e=els.get(i);if(e)e.classList.add('src');});
+    busy=true;
+    for(let j=0;j<wn;j++){const p=lay.pos(len+j);if(p.vis)ph.set(len+j,mk('',null,p,'ph'));}
+    await sleep(400);
+    const fl=[];
+    for(let j=0;j<wn;j++){
+      if(id!==run)return;await gate(id);
+      const si=srcIdx[srcIdx.length-1-off-j],di=len+j;
+      L.push(L[si]);Hh.push(Hh[si]);
+      const ps=lay.pos(si),pd=lay.pos(di);
+      if(!ps.vis&&!pd.vis)continue;
+      const a=ps.vis?ps:lay.gapPos(si),b=pd.vis?pd:lay.gapPos(di);
+      const el=mk(L[si],Hh[si],a,'',!ps.vis);
+      if(pd.vis)els.set(di,el);
+      fl.push(fly(el,a,b,1000).then(()=>{const q=ph.get(di);if(q){q.remove();ph.delete(di);}if(!pd.vis)el.remove();}));
+      await sleep(Math.min(220,1600/wn));
+    }
+    await Promise.all(fl);
+    if(id!==run)return;
+    busy=false;
+    els.forEach(e=>e.classList.remove('src'));
+    await sleep(300);if(off+wn<srcIdx.length)off+=wn;else{off=0;n++;}
+  }
+  if(id!==run)return;
+  cur={n,len:L.length,wn:0};
+  applyLayout(buildLayout(n,L.length,0));
+  status.textContent=`Valmis: jonossa on ${fmt(L.length)} laatikkoa.`;idle=true;
+}
+go.onclick=()=>{paused=!paused;go.textContent=paused?'Jatka':'Tauko';};
+$('start').onclick=main;
+$('word').addEventListener('keydown',e=>{if(e.key==='Enter')main();});
+$('len').addEventListener('input',()=>{const t=parseInt($('len').value.replace(/\D/g,''),10);if(!t)return;target=Math.min(t,100000);if(idle&&L.length<target)grow(run);});
+spd.oninput=()=>document.documentElement.style.setProperty('--sp',speed());
+addEventListener('resize',()=>{if(busy||!cur)return;metrics();applyLayout(buildLayout(cur.n,cur.len,cur.wn));});
+document.documentElement.style.setProperty('--sp',speed());
+function setSize(v){SIZE=+v;CELL=SIZE+Math.max(3,Math.round(SIZE*.16));const r=document.documentElement.style;r.setProperty('--bs',SIZE+'px');r.setProperty('--cs',CELL+'px');}
+$('size').oninput=()=>{setSize($('size').value);if(!cur)return;metrics();if(!busy)applyLayout(buildLayout(cur.n,cur.len,cur.wn));};
+$('size').value=SIZE;setSize(SIZE);
+main();
+</script>
+</body>
+</html>
