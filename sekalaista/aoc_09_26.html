@@ -45,7 +45,7 @@ main{padding:14px 16px 0}
 <label>Pituus <input id="len" type="text" inputmode="numeric" value="1000" size="7" autocomplete="off"></label>
 <button id="start">Käynnistä</button>
 <button id="go">Tauko</button>
-<label>Nopeus <input id="spd" type="range" min="0.5" max="20" step="0.5" value="2"></label>
+<label>Nopeus <input id="spd" type="range" min="0.5" max="20" step="0.5" value="2"><input id="spdn" type="text" inputmode="decimal" value="2" size="4" aria-label="Nopeus numerona"></label>
 <label>Laatikon koko <input id="size" type="range" min="10" max="64" step="1" value="38"></label>
 <div id="status"></div>
 </div></div></div>
@@ -57,7 +57,7 @@ let SIZE=innerWidth<520?30:38,CELL=SIZE+Math.max(3,Math.round(SIZE*.16));
 const $=id=>document.getElementById(id);
 const stage=$('stage'),gap=$('gap'),status=$('status'),go=$('go'),spd=$('spd');
 let L=[],Hh=[],els=new Map(),ph=new Map(),cols=2,H=5,paused=false,run=0,busy=false,cur=null,n=1,off=0,idle=true,target=1000;
-const speed=()=>+spd.value;
+let SPD=2;const speed=()=>SPD;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms/speed()));
 const T=(el,x,y)=>el.style.transform=`translate(${x}px,${y}px)`;
 const fmt=n=>n.toLocaleString('fi');
@@ -196,7 +196,11 @@ go.onclick=()=>{paused=!paused;go.textContent=paused?'Jatka':'Tauko';};
 $('start').onclick=main;
 $('word').addEventListener('keydown',e=>{if(e.key==='Enter')main();});
 $('len').addEventListener('input',()=>{const t=parseInt($('len').value.replace(/\D/g,''),10);if(!t)return;target=Math.min(t,100000);if(idle&&L.length<target)grow(run);});
-spd.oninput=()=>document.documentElement.style.setProperty('--sp',speed());
+const setSpd=v=>{SPD=v;document.documentElement.style.setProperty('--sp',v);};
+spd.oninput=()=>{setSpd(+spd.value);$('spdn').value=SPD;};
+$('spdn').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(!(v>0))return;setSpd(Math.min(v,100));spd.value=SPD;});
+$('spdn').addEventListener('blur',e=>{e.target.value=SPD;});
+$('spdn').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();});
 addEventListener('resize',()=>{if(busy||!cur)return;metrics();applyLayout(buildLayout(cur.n,cur.len,cur.wn));});
 document.documentElement.style.setProperty('--sp',speed());
 function setSize(v){SIZE=+v;CELL=SIZE+Math.max(3,Math.round(SIZE*.16));const r=document.documentElement.style;r.setProperty('--bs',SIZE+'px');r.setProperty('--cs',CELL+'px');}
