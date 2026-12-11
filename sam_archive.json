@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-10",
+    "puzzle_id": "610912c00e62",
+    "difficulty": "Tricky",
+    "flavor_text": "The criminals didn't become leaping lords with the haul",
+    "share_url": "https://cluesbysam.com/s/archive/610912c00e62",
+    "stats": {
+      "p1": 123133,
+      "p5": 163123,
+      "p10": 189806,
+      "p25": 247992,
+      "p50": 344652,
+      "p75": 495654,
+      "perfect_rate": 0.46588187946473486,
+      "no_hint_rate": 0.7586075057852902
+    }
+  },
+  {
     "date": "2026-12-09",
     "puzzle_id": "e189c6d3f102",
     "difficulty": "Medium",
