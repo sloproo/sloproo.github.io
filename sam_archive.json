@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-11",
+    "puzzle_id": "d95fad72cbdc",
+    "difficulty": "Hard",
+    "flavor_text": "One criminal wants to keep her nose out of it",
+    "share_url": "https://cluesbysam.com/s/archive/d95fad72cbdc",
+    "stats": {
+      "p1": 151205,
+      "p5": 205577,
+      "p10": 244326,
+      "p25": 326554,
+      "p50": 459578,
+      "p75": 676427,
+      "perfect_rate": 0.32518353292764796,
+      "no_hint_rate": 0.6650713558698054
+    }
+  },
+  {
     "date": "2026-12-10",
     "puzzle_id": "610912c00e62",
     "difficulty": "Tricky",
