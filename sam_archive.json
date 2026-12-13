@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-12",
+    "puzzle_id": "84abcea28271",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals are getting cozy",
+    "share_url": "https://cluesbysam.com/s/archive/84abcea28271",
+    "stats": {
+      "p1": 159942,
+      "p5": 219449,
+      "p10": 264153,
+      "p25": 361039,
+      "p50": 530273,
+      "p75": 803777,
+      "perfect_rate": 0.293257415383118,
+      "no_hint_rate": 0.6535756867897901
+    }
+  },
+  {
     "date": "2026-12-11",
     "puzzle_id": "d95fad72cbdc",
     "difficulty": "Hard",
