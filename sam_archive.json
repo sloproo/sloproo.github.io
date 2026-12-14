@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-13",
+    "puzzle_id": "7396e3d03a49",
+    "difficulty": "Brutal",
+    "flavor_text": "One innocent is going to be rich",
+    "share_url": "https://cluesbysam.com/s/archive/7396e3d03a49",
+    "stats": {
+      "p1": 209292,
+      "p5": 304522,
+      "p10": 365393,
+      "p25": 507124,
+      "p50": 758379,
+      "p75": 1172526,
+      "perfect_rate": 0.20229096859658693,
+      "no_hint_rate": 0.44905062469155044
+    }
+  },
+  {
     "date": "2026-12-12",
     "puzzle_id": "84abcea28271",
     "difficulty": "Hard",
