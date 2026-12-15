@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-14",
+    "puzzle_id": "1352a896228d",
+    "difficulty": "Easy",
+    "flavor_text": "The criminals are Holiday perfectionsists",
+    "share_url": "https://cluesbysam.com/s/archive/1352a896228d",
+    "stats": {
+      "p1": 79377,
+      "p5": 102051,
+      "p10": 118056,
+      "p25": 156514,
+      "p50": 227777,
+      "p75": 349463,
+      "perfect_rate": 0.5334463568348505,
+      "no_hint_rate": 0.8076143441565621
+    }
+  },
+  {
     "date": "2026-12-13",
     "puzzle_id": "7396e3d03a49",
     "difficulty": "Brutal",
