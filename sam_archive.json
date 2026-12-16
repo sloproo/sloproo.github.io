@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-15",
+    "puzzle_id": "dcd17ceb020c",
+    "difficulty": "Medium",
+    "flavor_text": "Joy to the world, the criminals have come",
+    "share_url": "https://cluesbysam.com/s/archive/dcd17ceb020c",
+    "stats": {
+      "p1": 104810,
+      "p5": 139301,
+      "p10": 162876,
+      "p25": 219419,
+      "p50": 318844,
+      "p75": 479542,
+      "perfect_rate": 0.338718020132893,
+      "no_hint_rate": 0.7389885807504079
+    }
+  },
+  {
     "date": "2026-12-14",
     "puzzle_id": "1352a896228d",
     "difficulty": "Easy",
