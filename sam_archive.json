@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-16",
+    "puzzle_id": "b99e1861d475",
+    "difficulty": "Tricky",
+    "flavor_text": "Some criminals were found on the shelf",
+    "share_url": "https://cluesbysam.com/s/archive/b99e1861d475",
+    "stats": {
+      "p1": 114395,
+      "p5": 153333,
+      "p10": 183209,
+      "p25": 256053,
+      "p50": 388682,
+      "p75": 599989,
+      "perfect_rate": 0.412312293338388,
+      "no_hint_rate": 0.7309450095827805
+    }
+  },
+  {
     "date": "2026-12-15",
     "puzzle_id": "dcd17ceb020c",
     "difficulty": "Medium",
