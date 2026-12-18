@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-17",
+    "puzzle_id": "7907cb0f947b",
+    "difficulty": "Tricky",
+    "flavor_text": "For one innocent the sky's the limit",
+    "share_url": "https://cluesbysam.com/s/archive/7907cb0f947b",
+    "stats": {
+      "p1": 135439,
+      "p5": 188463,
+      "p10": 224279,
+      "p25": 305887,
+      "p50": 435980,
+      "p75": 651286,
+      "perfect_rate": 0.3276205218929677,
+      "no_hint_rate": 0.5853825740822645
+    }
+  },
+  {
     "date": "2026-12-16",
     "puzzle_id": "b99e1861d475",
     "difficulty": "Tricky",
