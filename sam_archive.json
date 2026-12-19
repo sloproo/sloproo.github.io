@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-18",
+    "puzzle_id": "45c314b2076b",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals are trying to illuminate the innocents",
+    "share_url": "https://cluesbysam.com/s/archive/45c314b2076b",
+    "stats": {
+      "p1": 180876,
+      "p5": 249740,
+      "p10": 296312,
+      "p25": 387380,
+      "p50": 543424,
+      "p75": 785154,
+      "perfect_rate": 0.21737117459141628,
+      "no_hint_rate": 0.5545858604565026
+    }
+  },
+  {
     "date": "2026-12-17",
     "puzzle_id": "7907cb0f947b",
     "difficulty": "Tricky",
