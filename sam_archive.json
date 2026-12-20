@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-19",
+    "puzzle_id": "c2542f053716",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals are watching A Christmas Cartel",
+    "share_url": "https://cluesbysam.com/s/archive/c2542f053716",
+    "stats": {
+      "p1": 169334,
+      "p5": 241748,
+      "p10": 290469,
+      "p25": 388787,
+      "p50": 559347,
+      "p75": 823002,
+      "perfect_rate": 0.24139366657125758,
+      "no_hint_rate": 0.5969659909968515
+    }
+  },
+  {
     "date": "2026-12-18",
     "puzzle_id": "45c314b2076b",
     "difficulty": "Hard",
