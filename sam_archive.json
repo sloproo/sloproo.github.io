@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-20",
+    "puzzle_id": "2b0a8cd52bcd",
+    "difficulty": "Hard",
+    "flavor_text": "One innocent isn't culturally aware",
+    "share_url": "https://cluesbysam.com/s/archive/2b0a8cd52bcd",
+    "stats": {
+      "p1": 200341,
+      "p5": 303220,
+      "p10": 354934,
+      "p25": 488062,
+      "p50": 719689,
+      "p75": 1089765,
+      "perfect_rate": 0.188254940161425,
+      "no_hint_rate": 0.469301419426663
+    }
+  },
+  {
     "date": "2026-12-19",
     "puzzle_id": "c2542f053716",
     "difficulty": "Hard",
