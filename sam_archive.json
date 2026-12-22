@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-21",
+    "puzzle_id": "96f0f0d7e8e0",
+    "difficulty": "Easy",
+    "flavor_text": "The criminals have no hard feelings",
+    "share_url": "https://cluesbysam.com/s/archive/96f0f0d7e8e0",
+    "stats": {
+      "p1": 75592,
+      "p5": 98367,
+      "p10": 114105,
+      "p25": 152535,
+      "p50": 226813,
+      "p75": 352861,
+      "perfect_rate": 0.5083057133838383,
+      "no_hint_rate": 0.8194049873737373
+    }
+  },
+  {
     "date": "2026-12-20",
     "puzzle_id": "2b0a8cd52bcd",
     "difficulty": "Hard",
