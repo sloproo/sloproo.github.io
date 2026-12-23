@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-22",
+    "puzzle_id": "8a71286b5a08",
+    "difficulty": "Medium",
+    "flavor_text": "Some criminals got a heart of ice",
+    "share_url": "https://cluesbysam.com/s/archive/8a71286b5a08",
+    "stats": {
+      "p1": 130469,
+      "p5": 176975,
+      "p10": 210630,
+      "p25": 294735,
+      "p50": 430397,
+      "p75": 650166,
+      "perfect_rate": 0.3765720285031385,
+      "no_hint_rate": 0.6800098286684388
+    }
+  },
+  {
     "date": "2026-12-21",
     "puzzle_id": "96f0f0d7e8e0",
     "difficulty": "Easy",
