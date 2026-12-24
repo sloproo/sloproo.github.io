@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-23",
+    "puzzle_id": "ee8b2a2c5109",
+    "difficulty": "Tricky",
+    "flavor_text": "The criminal masterplan has a big flaw",
+    "share_url": "https://cluesbysam.com/s/archive/ee8b2a2c5109",
+    "stats": {
+      "p1": 114874,
+      "p5": 151974,
+      "p10": 178727,
+      "p25": 239611,
+      "p50": 340892,
+      "p75": 501131,
+      "perfect_rate": 0.48175895765472315,
+      "no_hint_rate": 0.721085776330076
+    }
+  },
+  {
     "date": "2026-12-22",
     "puzzle_id": "8a71286b5a08",
     "difficulty": "Medium",
