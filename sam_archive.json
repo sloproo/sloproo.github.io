@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-24",
+    "puzzle_id": "069461e363ef",
+    "difficulty": "Tricky",
+    "flavor_text": "The criminals are masters of disguises",
+    "share_url": "https://cluesbysam.com/s/archive/069461e363ef",
+    "stats": {
+      "p1": 128120,
+      "p5": 175807,
+      "p10": 209794,
+      "p25": 289061,
+      "p50": 417082,
+      "p75": 626719,
+      "perfect_rate": 0.3258724087453369,
+      "no_hint_rate": 0.6634320253104784
+    }
+  },
+  {
     "date": "2026-12-23",
     "puzzle_id": "ee8b2a2c5109",
     "difficulty": "Tricky",
