@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-25",
+    "puzzle_id": "9bc4f613992c",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals have a heart afterall",
+    "share_url": "https://cluesbysam.com/s/archive/9bc4f613992c",
+    "stats": {
+      "p1": 150732,
+      "p5": 225353,
+      "p10": 280529,
+      "p25": 395595,
+      "p50": 606903,
+      "p75": 975502,
+      "perfect_rate": 0.18021566655492233,
+      "no_hint_rate": 0.42222594703318805
+    }
+  },
+  {
     "date": "2026-12-24",
     "puzzle_id": "069461e363ef",
     "difficulty": "Tricky",
