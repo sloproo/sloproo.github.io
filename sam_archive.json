@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-26",
+    "puzzle_id": "c30ed5f85c9a",
+    "difficulty": "Hard",
+    "flavor_text": "One criminal will be dress up as a goat on Jan 13",
+    "share_url": "https://cluesbysam.com/s/archive/c30ed5f85c9a",
+    "stats": {
+      "p1": 199209,
+      "p5": 293719,
+      "p10": 344398,
+      "p25": 462672,
+      "p50": 671504,
+      "p75": 1021943,
+      "perfect_rate": 0.19433686928214627,
+      "no_hint_rate": 0.5419262502104731
+    }
+  },
+  {
     "date": "2026-12-25",
     "puzzle_id": "9bc4f613992c",
     "difficulty": "Hard",
