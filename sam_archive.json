@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-27",
+    "puzzle_id": "908d74939076",
+    "difficulty": "Hard",
+    "flavor_text": "The criminals had to work the whole day",
+    "share_url": "https://cluesbysam.com/s/archive/908d74939076",
+    "stats": {
+      "p1": 214745,
+      "p5": 302345,
+      "p10": 351620,
+      "p25": 465112,
+      "p50": 659953,
+      "p75": 976720,
+      "perfect_rate": 0.20520039748261013,
+      "no_hint_rate": 0.4911946560671304
+    }
+  },
+  {
     "date": "2026-12-26",
     "puzzle_id": "c30ed5f85c9a",
     "difficulty": "Hard",
