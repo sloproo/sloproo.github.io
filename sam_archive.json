@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-28",
+    "puzzle_id": "f9e67c25a03b",
+    "difficulty": "Easy",
+    "flavor_text": "One criminal is an optimist above others",
+    "share_url": "https://cluesbysam.com/s/archive/f9e67c25a03b",
+    "stats": {
+      "p1": 66297,
+      "p5": 87081,
+      "p10": 102275,
+      "p25": 138202,
+      "p50": 205039,
+      "p75": 317822,
+      "perfect_rate": 0.5470057220764734,
+      "no_hint_rate": 0.8412072135346733
+    }
+  },
+  {
     "date": "2026-12-27",
     "puzzle_id": "908d74939076",
     "difficulty": "Hard",
