@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-29",
+    "puzzle_id": "db879d9ab626",
+    "difficulty": "Medium",
+    "flavor_text": "The criminals are suggestible",
+    "share_url": "https://cluesbysam.com/s/archive/db879d9ab626",
+    "stats": {
+      "p1": 101794,
+      "p5": 137534,
+      "p10": 161687,
+      "p25": 215912,
+      "p50": 305155,
+      "p75": 434512,
+      "perfect_rate": 0.4371563900871183,
+      "no_hint_rate": 0.8192929036623531
+    }
+  },
+  {
     "date": "2026-12-28",
     "puzzle_id": "f9e67c25a03b",
     "difficulty": "Easy",
