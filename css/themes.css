@@ -1,0 +1,1784 @@
+/* ==========================================================================
+   PYRY.EU — MULTI-ERA THEME ENGINE
+   Default theme ("frontpage") uses css/style.css untouched.
+   Alternative themes activate via <html data-theme="...">
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   THEME SWITCHER WIDGET (Sidebar — works in ALL themes incl. FrontPage)
+   -------------------------------------------------------------------------- */
+.theme-switcher {
+    margin: 10px auto 6px auto;
+    padding: 6px 4px;
+    text-align: center;
+}
+
+.theme-switcher-label {
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+    opacity: 0.9;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    max-width: 142px;
+    margin: 0 auto;
+}
+
+.theme-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 36px;
+    padding: 4px;
+    margin: 0 auto;
+    background-color: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+.theme-btn svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+    pointer-events: none;
+}
+
+.theme-btn:hover {
+    background-color: #d4d4d4;
+}
+
+.theme-btn:active,
+.theme-btn.active {
+    background-color: #e6e6e6;
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    outline: 1px dotted #000080;
+    outline-offset: -3px;
+}
+
+.theme-current-name {
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.25;
+    min-height: 14px;
+    opacity: 0.85;
+    word-break: break-word;
+}
+
+/* ==========================================================================
+   SHARED RESETS FOR NON-FRONTPAGE THEMES
+   ========================================================================== */
+html[data-theme]:not([data-theme="frontpage"]) body {
+    background-image: none;
+    min-height: 100vh;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-theme]:not([data-theme="frontpage"]) table.main-layout {
+    border-collapse: separate;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, max-width 0.25s ease;
+}
+
+html[data-theme]:not([data-theme="frontpage"]) td.content {
+    background-image: none;
+}
+
+/* Ensure sidebar Firefox badge adapts cleanly */
+html[data-theme]:not([data-theme="frontpage"]) td.sidebar > div:last-child {
+    transition: all 0.2s ease;
+}
+
+/* Dark native scrollbars & controls for dark themes */
+html[data-theme="unix-green"],
+html[data-theme="metro"],
+html[data-theme="liquid-glass"] {
+    color-scheme: dark;
+}
+
+/* ==========================================================================
+   1. UNIX TERMINAL — GREEN PHOSPHOR CRT (unix-green)
+   ========================================================================== */
+html[data-theme="unix-green"] body {
+    background-color: #030803 !important;
+    background-image: radial-gradient(ellipse at center, #081c08 0%, #020502 100%) !important;
+    color: #33ff33 !important;
+    font-family: 'VT323', 'IBM Plex Mono', 'Courier New', monospace !important;
+    font-size: 18px;
+    text-shadow: 0 0 6px rgba(51, 255, 51, 0.55);
+}
+
+/* Subtle CRT scanlines */
+html[data-theme="unix-green"] body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 9999;
+}
+
+html[data-theme="unix-green"] table.main-layout {
+    width: 860px;
+    max-width: 96%;
+    background-color: #040d04 !important;
+    border: 2px solid #33ff33 !important;
+    box-shadow: 0 0 24px rgba(51, 255, 51, 0.22), inset 0 0 30px rgba(0, 40, 0, 0.5) !important;
+}
+
+html[data-theme="unix-green"] table.main-layout > tbody > tr:first-child > td {
+    background: #061806 !important;
+    border-bottom: 2px dashed #33ff33 !important;
+    height: auto !important;
+    padding: 18px 20px !important;
+}
+
+html[data-theme="unix-green"] h1 {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+    color: #33ff33 !important;
+    text-shadow: 0 0 10px rgba(51, 255, 51, 0.85) !important;
+    letter-spacing: 2px !important;
+    font-size: 26px !important;
+    text-transform: uppercase;
+}
+
+html[data-theme="unix-green"] h1::before {
+    content: "root@pyry.eu:~# ";
+    opacity: 0.7;
+    font-size: 0.75em;
+}
+
+html[data-theme="unix-green"] table.main-layout > tbody > tr:first-child > td span {
+    color: #22aa22 !important;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+    letter-spacing: 1px;
+}
+
+html[data-theme="unix-green"] td.sidebar {
+    background-color: #030a03 !important;
+    border-right: 1px dashed #33ff33 !important;
+    color: #33ff33 !important;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+    width: 195px;
+}
+
+html[data-theme="unix-green"] td.sidebar img[src*="bullet"] {
+    filter: hue-rotate(85deg) saturate(2.5) brightness(0.95) contrast(1.4);
+}
+
+html[data-theme="unix-green"] td.content {
+    background-color: #040d04 !important;
+    color: #33ff33 !important;
+    text-align: left;
+    padding: 20px 24px;
+}
+
+html[data-theme="unix-green"] h2,
+html[data-theme="unix-green"] h3 {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+    color: #66ff66 !important;
+    border-bottom: 1px dashed #33ff33 !important;
+    background: transparent !important;
+    border-left: none !important;
+    padding-bottom: 4px;
+}
+
+html[data-theme="unix-green"] h2::before {
+    content: ">> ";
+}
+
+html[data-theme="unix-green"] a,
+html[data-theme="unix-green"] a:visited {
+    color: #88ff88 !important;
+    text-decoration: underline;
+}
+
+html[data-theme="unix-green"] a:hover {
+    background-color: #33ff33;
+    color: #030803 !important;
+    text-shadow: none;
+}
+
+html[data-theme="unix-green"] .nav-button {
+    background-color: #051405 !important;
+    color: #33ff33 !important;
+    border: 1px solid #33ff33 !important;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace !important;
+    font-size: 12px !important;
+    text-align: left;
+    padding: 6px 8px !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+html[data-theme="unix-green"] .nav-button::before {
+    content: "> ";
+    opacity: 0.8;
+}
+
+html[data-theme="unix-green"] .nav-button:hover,
+html[data-theme="unix-green"] .nav-button.active-nav {
+    background-color: #33ff33 !important;
+    color: #030803 !important;
+    text-shadow: none !important;
+}
+
+html[data-theme="unix-green"] .theme-btn {
+    background: #041204 !important;
+    border: 1px solid #228822 !important;
+}
+
+html[data-theme="unix-green"] .theme-btn:hover,
+html[data-theme="unix-green"] .theme-btn.active {
+    background: #0c2e0c !important;
+    border: 1px solid #33ff33 !important;
+    box-shadow: 0 0 8px rgba(51, 255, 51, 0.7);
+    outline: none;
+}
+
+html[data-theme="unix-green"] .marquee-box {
+    background: #061a06 !important;
+    border: 1px solid #33ff33 !important;
+    color: #33ff33 !important;
+}
+
+html[data-theme="unix-green"] .construction {
+    background: #061806 !important;
+    border: 1px dashed #33ff33 !important;
+    color: #66ff66 !important;
+    font-family: 'IBM Plex Mono', monospace !important;
+}
+
+html[data-theme="unix-green"] .counter {
+    background: #000 !important;
+    color: #33ff33 !important;
+    border: 1px solid #33ff33 !important;
+    box-shadow: 0 0 10px rgba(51, 255, 51, 0.4);
+}
+
+html[data-theme="unix-green"] hr,
+html[data-theme="unix-green"] hr.divider {
+    background: none !important;
+    border: none !important;
+    border-top: 1px dashed #33ff33 !important;
+    height: 1px !important;
+}
+
+html[data-theme="unix-green"] .top-face { border-bottom-color: rgba(51, 255, 51, 0.45) !important; }
+html[data-theme="unix-green"] .bottom-face { border-bottom-color: rgba(20, 160, 20, 0.55) !important; }
+
+/* Inner cards & subpages for unix-green */
+html[data-theme="unix-green"] #bluesky-feed,
+html[data-theme="unix-green"] #cv-container,
+html[data-theme="unix-green"] #guestbook-container,
+html[data-theme="unix-green"] #projects-container > div,
+html[data-theme="unix-green"] #links-container .link-item,
+html[data-theme="unix-green"] td.content > div[style*="border: 2px ridge"] {
+    background: #061406 !important;
+    border: 1px solid #33ff33 !important;
+    color: #33ff33 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="unix-green"] #bluesky-feed a,
+html[data-theme="unix-green"] #cv-container span,
+html[data-theme="unix-green"] #cv-container small {
+    color: #33ff33 !important;
+}
+
+html[data-theme="unix-green"] input[type="text"] {
+    background: #020802 !important;
+    color: #33ff33 !important;
+    border: 1px solid #33ff33 !important;
+    font-family: 'IBM Plex Mono', monospace !important;
+}
+
+html[data-theme="unix-green"] td.sidebar > div:last-child {
+    background: #041204 !important;
+    border: 1px dashed #228822 !important;
+    color: #33ff33 !important;
+}
+
+/* Sam archive overrides */
+html[data-theme="unix-green"] .year-header { color: #33ff33 !important; border-bottom-color: #33ff33 !important; font-family: 'IBM Plex Mono', monospace !important; }
+html[data-theme="unix-green"] .month-block { background: #041204 !important; border: 1px solid #33ff33 !important; }
+html[data-theme="unix-green"] .month-name { background: #33ff33 !important; color: #030803 !important; text-shadow: none; }
+html[data-theme="unix-green"] .day-header { background: #082208 !important; color: #33ff33 !important; border-color: #1a661a !important; }
+html[data-theme="unix-green"] .day-cell { background: #030a03 !important; color: #229922 !important; border-color: #1a661a !important; }
+html[data-theme="unix-green"] .day-cell.has-puzzle { background: #0b2e0b !important; color: #66ff66 !important; }
+html[data-theme="unix-green"] .day-cell.has-puzzle:hover { background: #33ff33 !important; color: #030803 !important; }
+html[data-theme="unix-green"] .day-cell.empty { background: #020602 !important; }
+html[data-theme="unix-green"] #hover-tooltip { background: #051605 !important; border: 1px solid #33ff33 !important; color: #33ff33 !important; }
+
+
+/* ==========================================================================
+   2. WINDOWS 1.0 (1985 EGA — win1)
+   ========================================================================== */
+html[data-theme="win1"] body {
+    background-color: #00aaaa !important;
+    background-image:
+        repeating-conic-gradient(#00aaaa 0% 25%, #008888 0% 50%) !important;
+    background-size: 4px 4px !important;
+    color: #000000 !important;
+    font-family: 'Courier New', 'Fixedsys', monospace !important;
+    font-size: 14px;
+}
+
+html[data-theme="win1"] table.main-layout {
+    width: 820px;
+    max-width: 96%;
+    background-color: #ffffff !important;
+    border: 3px solid #000000 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme="win1"] table.main-layout > tbody > tr:first-child > td {
+    background-color: #0000aa !important;
+    border-bottom: 3px solid #000000 !important;
+    height: 64px !important;
+    padding: 10px 16px !important;
+    position: relative;
+}
+
+/* Windows 1.0 System Menu Box (left) & Zoom Arrows (right) */
+html[data-theme="win1"] table.main-layout > tbody > tr:first-child > td::before {
+    content: "≡";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    line-height: 22px;
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+html[data-theme="win1"] table.main-layout > tbody > tr:first-child > td::after {
+    content: "▼ ▲";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    padding: 2px 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+html[data-theme="win1"] h1 {
+    font-family: 'Courier New', monospace !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+    font-size: 22px !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase;
+}
+
+html[data-theme="win1"] table.main-layout > tbody > tr:first-child > td span {
+    color: #ffff55 !important;
+    font-family: 'Courier New', monospace !important;
+    font-weight: bold;
+}
+
+html[data-theme="win1"] td.sidebar {
+    background-color: #ffffff !important;
+    border-right: 2px solid #000000 !important;
+    color: #000000 !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+html[data-theme="win1"] td.content {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+html[data-theme="win1"] h2,
+html[data-theme="win1"] h3 {
+    font-family: 'Courier New', monospace !important;
+    color: #0000aa !important;
+    border-bottom: 2px solid #000000 !important;
+    text-transform: uppercase;
+}
+
+html[data-theme="win1"] .nav-button {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    font-family: 'Courier New', monospace !important;
+    font-weight: bold !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="win1"] .nav-button:hover,
+html[data-theme="win1"] .nav-button.active-nav {
+    background-color: #0000aa !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="win1"] .theme-btn {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme="win1"] .theme-btn:hover,
+html[data-theme="win1"] .theme-btn.active {
+    background: #55ffff !important;
+    outline: none;
+}
+
+html[data-theme="win1"] .marquee-box {
+    background: #000000 !important;
+    color: #55ffff !important;
+    border: 2px solid #000000 !important;
+}
+
+html[data-theme="win1"] .construction {
+    background: #ffff55 !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+html[data-theme="win1"] .counter {
+    background: #0000aa !important;
+    color: #ffff55 !important;
+    border: 2px solid #000000 !important;
+}
+
+html[data-theme="win1"] .top-face { border-bottom-color: rgba(0, 0, 170, 0.85) !important; }
+html[data-theme="win1"] .bottom-face { border-bottom-color: rgba(0, 170, 170, 0.85) !important; }
+
+html[data-theme="win1"] #projects-container > div,
+html[data-theme="win1"] #cv-container,
+html[data-theme="win1"] #links-container .link-item,
+html[data-theme="win1"] #guestbook-container {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+
+/* ==========================================================================
+   3. MACINTOSH 1984 — SYSTEM 1.0 1-BIT MONOCHROME (mac-classic-bw)
+   ========================================================================== */
+html[data-theme="mac-classic-bw"] body {
+    background-color: #ffffff !important;
+    /* Authentic 1984 Macintosh 1-bit 50% checkerboard desktop dither */
+    background-image: repeating-conic-gradient(#000000 0% 25%, #ffffff 0% 50%) !important;
+    background-size: 2px 2px !important;
+    color: #000000 !important;
+    font-family: 'VT323', 'Geneva', 'Monaco', monospace !important;
+    font-size: 18px;
+    line-height: 1.35;
+    padding-top: 46px !important;
+    -webkit-font-smoothing: none;
+    image-rendering: pixelated;
+}
+
+/* Iconic 1984 System 1.0 Top Menu Bar */
+html[data-theme="mac-classic-bw"] body::before {
+    content: "❖    File    Edit    View    Special";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 26px;
+    line-height: 26px;
+    background: #ffffff;
+    color: #000000;
+    border-bottom: 2px solid #000000;
+    padding: 0 18px;
+    text-align: left;
+    font-family: 'Silkscreen', 'Charcoal', 'Chicago', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    z-index: 9998;
+    white-space: pre;
+}
+
+html[data-theme="mac-classic-bw"] table.main-layout {
+    width: 820px;
+    max-width: 96%;
+    background-color: #ffffff !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 2px 2px 0px #000000 !important;
+    border-radius: 0 !important;
+}
+
+/* Authentic 1984 System 1.0 6-pinstripe title bar + disk status strip */
+html[data-theme="mac-classic-bw"] table.main-layout > tbody > tr:first-child > td {
+    background: repeating-linear-gradient(
+        180deg,
+        #000000 0px,
+        #000000 1px,
+        #ffffff 1px,
+        #ffffff 3px
+    ) !important;
+    border-bottom: 2px solid #000000 !important;
+    height: auto !important;
+    padding: 10px 24px 30px 24px !important;
+    position: relative;
+}
+
+/* Square Close Box on left */
+html[data-theme="mac-classic-bw"] table.main-layout > tbody > tr:first-child > td::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 0 0 0 3px #ffffff;
+}
+
+/* Classic 1984 Finder disk-info bar below title bar */
+html[data-theme="mac-classic-bw"] table.main-layout > tbody > tr:first-child > td::after {
+    content: "7 items        400K in disk        128K available";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    line-height: 22px;
+    background: #ffffff;
+    color: #000000;
+    border-top: 2px solid #000000;
+    font-family: 'Silkscreen', 'Geneva', monospace;
+    font-size: 10px;
+    text-align: center;
+    white-space: pre;
+}
+
+html[data-theme="mac-classic-bw"] table.main-layout > tbody > tr:first-child > td center {
+    display: inline-block;
+    background: #ffffff;
+    padding: 2px 16px;
+}
+
+html[data-theme="mac-classic-bw"] h1 {
+    font-family: 'Silkscreen', 'Chicago', monospace !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+    font-size: 18px !important;
+    letter-spacing: 0 !important;
+}
+
+html[data-theme="mac-classic-bw"] table.main-layout > tbody > tr:first-child > td span {
+    color: #000000 !important;
+    font-family: 'VT323', monospace !important;
+    font-size: 14px !important;
+}
+
+html[data-theme="mac-classic-bw"] td.sidebar {
+    background-color: #ffffff !important;
+    border-right: 2px solid #000000 !important;
+    color: #000000 !important;
+    font-family: 'VT323', monospace !important;
+    font-size: 16px;
+}
+
+html[data-theme="mac-classic-bw"] td.sidebar img,
+html[data-theme="mac-classic-bw"] td.content img[src*="bluesky"] {
+    filter: grayscale(1) contrast(4);
+}
+
+html[data-theme="mac-classic-bw"] td.content {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    text-align: left;
+    padding: 18px 24px;
+}
+
+html[data-theme="mac-classic-bw"] h2,
+html[data-theme="mac-classic-bw"] h3 {
+    font-family: 'Silkscreen', monospace !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    background: transparent !important;
+    border-left: none !important;
+    font-size: 15px !important;
+    padding-bottom: 4px;
+}
+
+html[data-theme="mac-classic-bw"] a,
+html[data-theme="mac-classic-bw"] a:visited {
+    color: #000000 !important;
+    text-decoration: underline;
+}
+
+html[data-theme="mac-classic-bw"] a:hover {
+    background-color: #000000;
+    color: #ffffff !important;
+}
+
+/* Classic 1984 Mac rounded-pill pushbuttons */
+html[data-theme="mac-classic-bw"] .nav-button {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    border-radius: 7px !important;
+    font-family: 'Silkscreen', monospace !important;
+    font-size: 10px !important;
+    font-weight: normal !important;
+    padding: 6px 6px !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+html[data-theme="mac-classic-bw"] .nav-button:hover {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Iconic 1984 thick double-bordered default/active Macintosh button */
+html[data-theme="mac-classic-bw"] .nav-button.active-nav {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px #000000 !important;
+    margin-top: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+html[data-theme="mac-classic-bw"] .theme-btn {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+    border-radius: 5px;
+}
+
+html[data-theme="mac-classic-bw"] .theme-btn svg {
+    filter: grayscale(1) contrast(2.2);
+}
+
+html[data-theme="mac-classic-bw"] .theme-btn.active {
+    background: #000000 !important;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #000000;
+    outline: none;
+}
+
+html[data-theme="mac-classic-bw"] .theme-btn.active svg {
+    filter: grayscale(1) invert(1) contrast(2.5);
+}
+
+html[data-theme="mac-classic-bw"] .marquee-box {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+    font-family: 'Silkscreen', monospace !important;
+    font-size: 11px;
+}
+
+html[data-theme="mac-classic-bw"] .construction {
+    background-color: #ffffff !important;
+    background-image: repeating-conic-gradient(rgba(0, 0, 0, 0.08) 0% 25%, transparent 0% 50%) !important;
+    background-size: 4px 4px !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 3px 3px 0 #000000;
+    font-family: 'Silkscreen', monospace !important;
+    font-size: 13px;
+}
+
+html[data-theme="mac-classic-bw"] .counter {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    font-family: 'Silkscreen', monospace !important;
+    font-size: 15px;
+    box-shadow: 2px 2px 0 #000000;
+}
+
+html[data-theme="mac-classic-bw"] hr,
+html[data-theme="mac-classic-bw"] hr.divider {
+    background: none !important;
+    border: none !important;
+    border-top: 2px solid #000000 !important;
+    height: 0 !important;
+}
+
+html[data-theme="mac-classic-bw"] .top-face { border-bottom-color: rgba(0, 0, 0, 0.85) !important; }
+html[data-theme="mac-classic-bw"] .bottom-face { border-bottom-color: rgba(0, 0, 0, 0.25) !important; }
+
+html[data-theme="mac-classic-bw"] #projects-container > div,
+html[data-theme="mac-classic-bw"] #cv-container,
+html[data-theme="mac-classic-bw"] #links-container .link-item,
+html[data-theme="mac-classic-bw"] #guestbook-container,
+html[data-theme="mac-classic-bw"] #bluesky-feed,
+html[data-theme="mac-classic-bw"] td.content > div[style*="border: 2px ridge"] {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 2px 2px 0 #000000 !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme="mac-classic-bw"] input[type="text"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    font-family: 'VT323', monospace !important;
+    font-size: 16px !important;
+}
+
+html[data-theme="mac-classic-bw"] .year-header { color: #000000 !important; border-bottom-color: #000000 !important; font-family: 'Silkscreen', monospace !important; }
+html[data-theme="mac-classic-bw"] .month-block { background: #ffffff !important; border: 2px solid #000000 !important; box-shadow: 2px 2px 0 #000000; }
+html[data-theme="mac-classic-bw"] .month-name { background: #000000 !important; color: #ffffff !important; font-family: 'Silkscreen', monospace !important; font-size: 11px; }
+html[data-theme="mac-classic-bw"] .day-header { background: #ffffff !important; color: #000000 !important; border-color: #000000 !important; }
+html[data-theme="mac-classic-bw"] .day-cell { background: #ffffff !important; color: #000000 !important; border-color: #000000 !important; }
+html[data-theme="mac-classic-bw"] .day-cell.has-puzzle {
+    background-image: repeating-conic-gradient(#000000 0% 25%, #ffffff 0% 50%) !important;
+    background-size: 2px 2px !important;
+    color: #000000 !important;
+    text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;
+}
+html[data-theme="mac-classic-bw"] .day-cell.has-puzzle:hover { background: #000000 !important; color: #ffffff !important; text-shadow: none; }
+html[data-theme="mac-classic-bw"] .day-cell.empty { background: #ffffff !important; }
+html[data-theme="mac-classic-bw"] #hover-tooltip { background: #ffffff !important; border: 2px solid #000000 !important; color: #000000 !important; box-shadow: 3px 3px 0 #000000 !important; }
+
+
+/* ==========================================================================
+   4. WINDOWS AERO (Vista / Windows 7 — aero)
+   ========================================================================== */
+html[data-theme="aero"] body {
+    background-color: #0e6fb8 !important;
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(160, 245, 255, 0.75) 0%, transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(110, 225, 130, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(0, 175, 240, 0.65) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(25, 110, 210, 0.8) 0%, transparent 55%),
+        linear-gradient(155deg, #0b4f8a 0%, #1686c9 45%, #37b8e6 78%, #57d19f 100%) !important;
+    background-attachment: fixed !important;
+    color: #102030 !important;
+    font-family: 'Segoe UI', 'Open Sans', Tahoma, sans-serif !important;
+    font-size: 14px;
+}
+
+html[data-theme="aero"] table.main-layout {
+    width: 900px;
+    max-width: 96%;
+    background: rgba(215, 238, 255, 0.56) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow:
+        0 18px 48px rgba(0, 35, 80, 0.45),
+        0 0 0 1px rgba(20, 75, 130, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Glossy Aero Glass Titlebar */
+html[data-theme="aero"] table.main-layout > tbody > tr:first-child > td {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(170, 220, 255, 0.45) 48%,
+        rgba(95, 175, 235, 0.52) 50%,
+        rgba(135, 205, 250, 0.62) 100%
+    ) !important;
+    border-bottom: 1px solid rgba(70, 135, 195, 0.55) !important;
+    height: 82px !important;
+    position: relative;
+}
+
+/* Classic Vista/7 Window Control Buttons (top right) */
+html[data-theme="aero"] table.main-layout > tbody > tr:first-child > td::after {
+    content: "—   □   ✕";
+    position: absolute;
+    top: 0;
+    right: 14px;
+    padding: 4px 12px 5px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(190, 50, 40, 0.85) 50%, rgba(220, 70, 55, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="aero"] h1 {
+    font-family: 'Segoe UI', 'Open Sans', sans-serif !important;
+    font-weight: 600 !important;
+    color: #0b2b4c !important;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.9) !important;
+    letter-spacing: 0 !important;
+    font-size: 28px !important;
+}
+
+html[data-theme="aero"] table.main-layout > tbody > tr:first-child > td span {
+    color: #133b63 !important;
+    font-family: 'Segoe UI', sans-serif !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+}
+
+html[data-theme="aero"] td.sidebar {
+    background: linear-gradient(180deg, rgba(240, 249, 255, 0.78) 0%, rgba(205, 232, 252, 0.7) 100%) !important;
+    border-right: 1px solid rgba(110, 170, 220, 0.5) !important;
+    width: 195px;
+}
+
+html[data-theme="aero"] td.content {
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #1a2a3a !important;
+    padding: 20px 26px;
+}
+
+html[data-theme="aero"] h2,
+html[data-theme="aero"] h3 {
+    font-family: 'Segoe UI', 'Open Sans', sans-serif !important;
+    font-weight: 400 !important;
+    color: #005599 !important;
+    border-bottom: 1px solid #a8d2f0 !important;
+    padding-bottom: 4px;
+}
+
+/* Glossy Gel Aero Buttons */
+html[data-theme="aero"] .nav-button {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #e4f3fc 48%,
+        #c5e3f8 50%,
+        #d8eefc 100%
+    ) !important;
+    color: #0b3054 !important;
+    border: 1px solid #6ba4d4 !important;
+    border-radius: 5px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 2px rgba(0, 50, 100, 0.12) !important;
+    font-family: 'Segoe UI', sans-serif !important;
+    font-weight: 600 !important;
+    padding: 6px 10px !important;
+}
+
+html[data-theme="aero"] .nav-button:hover,
+html[data-theme="aero"] .nav-button.active-nav {
+    background: linear-gradient(
+        180deg,
+        #e5f7ff 0%,
+        #9ed8ff 48%,
+        #4fb3f6 50%,
+        #7cd0ff 100%
+    ) !important;
+    border-color: #217bc0 !important;
+    box-shadow: 0 0 10px rgba(60, 175, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme="aero"] .theme-btn {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(205, 232, 252, 0.85)) !important;
+    border: 1px solid #7fb3dc !important;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+html[data-theme="aero"] .theme-btn:hover,
+html[data-theme="aero"] .theme-btn.active {
+    background: linear-gradient(180deg, #dff5ff, #7cc8fa) !important;
+    border-color: #1976d2 !important;
+    box-shadow: 0 0 8px rgba(45, 165, 255, 0.75);
+    outline: none;
+}
+
+html[data-theme="aero"] .marquee-box {
+    background: linear-gradient(180deg, #4ba6e8 0%, #166db8 50%, #1e81cf 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #1665a8 !important;
+    border-radius: 6px;
+    font-family: 'Segoe UI', sans-serif !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="aero"] .construction {
+    background: linear-gradient(180deg, #fff9dc, #ffeb99) !important;
+    border: 1px solid #d4a62a !important;
+    border-radius: 8px;
+    color: #6b4e00 !important;
+    font-family: 'Segoe UI', sans-serif !important;
+}
+
+html[data-theme="aero"] .counter {
+    background: linear-gradient(180deg, #1b4b7a, #0e2c4a) !important;
+    color: #7ee8ff !important;
+    border: 1px solid #59a8e6 !important;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 8px rgba(80, 190, 255, 0.4);
+}
+
+html[data-theme="aero"] .top-face { border-bottom-color: rgba(55, 190, 255, 0.75) !important; }
+html[data-theme="aero"] .bottom-face { border-bottom-color: rgba(35, 195, 145, 0.75) !important; }
+
+html[data-theme="aero"] #projects-container > div,
+html[data-theme="aero"] #cv-container,
+html[data-theme="aero"] #links-container .link-item,
+html[data-theme="aero"] #guestbook-container {
+    background: rgba(244, 250, 255, 0.92) !important;
+    border: 1px solid #a8cde8 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 3px 10px rgba(0, 60, 120, 0.08) !important;
+}
+
+
+/* ==========================================================================
+   8. WINDOWS METRO (Windows 8 / WP — metro)
+   ========================================================================== */
+html[data-theme="metro"] body {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif !important;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+html[data-theme="metro"] table.main-layout {
+    width: 960px;
+    max-width: 96%;
+    background-color: #1d1d1d !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme="metro"] table.main-layout > tbody > tr:first-child > td {
+    background-color: #0078d7 !important;
+    border-bottom: none !important;
+    height: auto !important;
+    padding: 26px 28px !important;
+    text-align: left !important;
+}
+
+html[data-theme="metro"] table.main-layout > tbody > tr:first-child > td center {
+    text-align: left !important;
+}
+
+html[data-theme="metro"] h1 {
+    font-family: 'Segoe UI Light', 'Open Sans', sans-serif !important;
+    font-weight: 300 !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+    font-size: 38px !important;
+    letter-spacing: -0.5px !important;
+    text-transform: lowercase;
+}
+
+html[data-theme="metro"] table.main-layout > tbody > tr:first-child > td span {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif !important;
+    font-size: 13px !important;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+html[data-theme="metro"] td.sidebar {
+    background-color: #161616 !important;
+    border-right: 2px solid #2b2b2b !important;
+    color: #ffffff !important;
+    width: 210px;
+    padding: 16px 12px;
+}
+
+html[data-theme="metro"] td.content {
+    background-color: #1d1d1d !important;
+    color: #f0f0f0 !important;
+    text-align: left;
+    padding: 26px 32px;
+}
+
+html[data-theme="metro"] h2,
+html[data-theme="metro"] h3 {
+    font-family: 'Segoe UI Light', 'Open Sans', sans-serif !important;
+    font-weight: 300 !important;
+    color: #00aba9 !important;
+    border-bottom: 2px solid #00aba9 !important;
+    font-size: 26px !important;
+    background: transparent !important;
+    border-left: none !important;
+    padding-bottom: 6px;
+}
+
+html[data-theme="metro"] a { color: #5cd2ff !important; }
+html[data-theme="metro"] a:visited { color: #d580ff !important; }
+
+/* Colorful Metro Live Tiles for nav */
+html[data-theme="metro"] .nav-button {
+    background-color: #00aba9 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 13px !important;
+    text-align: left;
+    padding: 10px 12px !important;
+    margin: 6px auto !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+html[data-theme="metro"] .nav-button:nth-of-type(2) { background-color: #1ba1e2 !important; }
+html[data-theme="metro"] .nav-button:nth-of-type(3) { background-color: #60a917 !important; }
+html[data-theme="metro"] .nav-button:nth-of-type(4) { background-color: #fa6800 !important; }
+html[data-theme="metro"] .nav-button:nth-of-type(5) { background-color: #d80073 !important; }
+html[data-theme="metro"] .nav-button:nth-of-type(6) { background-color: #6a00ff !important; }
+html[data-theme="metro"] .nav-button:nth-of-type(7) { background-color: #008a00 !important; }
+html[data-theme="metro"] .nav-button:nth-of-type(8) { background-color: #e51400 !important; }
+
+html[data-theme="metro"] .nav-button:hover {
+    filter: brightness(1.15);
+    outline: 2px solid #ffffff;
+}
+
+html[data-theme="metro"] .nav-button.active-nav {
+    outline: 2px solid #ffffff;
+    font-weight: 600 !important;
+}
+
+html[data-theme="metro"] .nav-button:active {
+    transform: scale(0.97) !important;
+}
+
+html[data-theme="metro"] .theme-btn {
+    background: #2b2b2b !important;
+    border: 2px solid transparent !important;
+    border-radius: 0 !important;
+}
+
+html[data-theme="metro"] .theme-btn:hover {
+    background: #3a3a3a !important;
+}
+
+html[data-theme="metro"] .theme-btn.active {
+    background: #0078d7 !important;
+    border-color: #ffffff !important;
+    outline: none;
+}
+
+html[data-theme="metro"] .marquee-box {
+    background: #00aba9 !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif !important;
+    padding: 8px 12px;
+}
+
+html[data-theme="metro"] .construction {
+    background: #fa6800 !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-family: 'Segoe UI', 'Open Sans', sans-serif !important;
+    font-weight: 400 !important;
+}
+
+html[data-theme="metro"] .counter {
+    background: #0078d7 !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-family: 'Segoe UI Light', sans-serif !important;
+    padding: 6px 16px;
+}
+
+html[data-theme="metro"] hr,
+html[data-theme="metro"] hr.divider {
+    background: #333333 !important;
+    height: 2px !important;
+}
+
+html[data-theme="metro"] .top-face { border-bottom-color: rgba(0, 171, 169, 0.9) !important; }
+html[data-theme="metro"] .bottom-face { border-bottom-color: rgba(216, 0, 115, 0.9) !important; }
+
+html[data-theme="metro"] #bluesky-feed,
+html[data-theme="metro"] #cv-container,
+html[data-theme="metro"] #guestbook-container,
+html[data-theme="metro"] #projects-container > div,
+html[data-theme="metro"] #links-container .link-item,
+html[data-theme="metro"] td.content > div[style*="border: 2px ridge"] {
+    background: #262626 !important;
+    border: none !important;
+    border-left: 4px solid #0078d7 !important;
+    color: #f0f0f0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="metro"] #bluesky-feed a,
+html[data-theme="metro"] #cv-container span,
+html[data-theme="metro"] #cv-container small {
+    color: #f0f0f0 !important;
+}
+
+html[data-theme="metro"] input[type="text"] {
+    background: #141414 !important;
+    color: #ffffff !important;
+    border: 2px solid #555555 !important;
+}
+
+html[data-theme="metro"] td.sidebar > div:last-child {
+    background: #262626 !important;
+    border: none !important;
+    color: #cccccc !important;
+}
+
+html[data-theme="metro"] .year-header { color: #00aba9 !important; border-bottom-color: #00aba9 !important; font-family: 'Segoe UI Light', sans-serif !important; }
+html[data-theme="metro"] .month-block { background: #262626 !important; border: none !important; }
+html[data-theme="metro"] .month-name { background: #0078d7 !important; color: #ffffff !important; }
+html[data-theme="metro"] .day-header { background: #333333 !important; color: #ffffff !important; border-color: #1d1d1d !important; }
+html[data-theme="metro"] .day-cell { background: #222222 !important; color: #aaaaaa !important; border-color: #1d1d1d !important; }
+html[data-theme="metro"] .day-cell.has-puzzle { background: #00aba9 !important; color: #ffffff !important; }
+html[data-theme="metro"] .day-cell.has-puzzle:hover { background: #1ba1e2 !important; }
+html[data-theme="metro"] .day-cell.empty { background: #191919 !important; }
+html[data-theme="metro"] #hover-tooltip { background: #0078d7 !important; border: none !important; color: #ffffff !important; }
+
+
+/* ==========================================================================
+   9. MATERIAL DESIGN (Google 2014 — material)
+   ========================================================================== */
+html[data-theme="material"] body {
+    background-color: #eeeeee !important;
+    color: #212121 !important;
+    font-family: 'Roboto', -apple-system, sans-serif !important;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+html[data-theme="material"] table.main-layout {
+    width: 960px;
+    max-width: 96%;
+    background-color: #ffffff !important;
+    border: none !important;
+    border-radius: 4px !important;
+    overflow: hidden;
+    box-shadow:
+        0 2px 4px -1px rgba(0, 0, 0, 0.2),
+        0 4px 5px 0 rgba(0, 0, 0, 0.14),
+        0 1px 10px 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Iconic Indigo App Bar */
+html[data-theme="material"] table.main-layout > tbody > tr:first-child > td {
+    background-color: #3f51b5 !important;
+    border-top: 8px solid #303f9f !important;
+    border-bottom: none !important;
+    height: auto !important;
+    padding: 22px 28px !important;
+    text-align: left !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="material"] table.main-layout > tbody > tr:first-child > td center {
+    text-align: left !important;
+}
+
+html[data-theme="material"] h1 {
+    font-family: 'Roboto', sans-serif !important;
+    font-weight: 500 !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+    font-size: 26px !important;
+    letter-spacing: 0.2px !important;
+}
+
+html[data-theme="material"] table.main-layout > tbody > tr:first-child > td span {
+    color: #c5cae9 !important;
+    font-family: 'Roboto', sans-serif !important;
+    font-size: 13px !important;
+}
+
+html[data-theme="material"] td.sidebar {
+    background-color: #fafafa !important;
+    border-right: 1px solid #e0e0e0 !important;
+    color: #424242 !important;
+    width: 210px;
+    padding: 16px 12px;
+}
+
+html[data-theme="material"] td.content {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+    text-align: left;
+    padding: 24px 32px;
+}
+
+html[data-theme="material"] h2,
+html[data-theme="material"] h3 {
+    font-family: 'Roboto', sans-serif !important;
+    font-weight: 500 !important;
+    color: #3f51b5 !important;
+    border-bottom: 2px solid #e8eaf6 !important;
+    padding-bottom: 6px;
+}
+
+html[data-theme="material"] a { color: #3f51b5 !important; }
+html[data-theme="material"] a:visited { color: #5c6bc0 !important; }
+
+html[data-theme="material"] .nav-button {
+    background-color: #ffffff !important;
+    color: #3f51b5 !important;
+    border: none !important;
+    border-radius: 2px !important;
+    font-family: 'Roboto', sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 9px 12px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+html[data-theme="material"] .nav-button:hover {
+    background-color: #e8eaf6 !important;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+}
+
+html[data-theme="material"] .nav-button.active-nav {
+    background-color: #ff4081 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 6px rgba(255, 64, 129, 0.35) !important;
+}
+
+html[data-theme="material"] .theme-btn {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="material"] .theme-btn:hover {
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="material"] .theme-btn.active {
+    background: #e8eaf6 !important;
+    box-shadow: 0 0 0 2px #ff4081;
+    outline: none;
+}
+
+html[data-theme="material"] .marquee-box {
+    background: #303f9f !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 2px;
+    font-family: 'Roboto', sans-serif !important;
+    padding: 8px 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="material"] .construction {
+    background: #fff8e1 !important;
+    border: none !important;
+    border-left: 4px solid #ffb300 !important;
+    color: #ff6f00 !important;
+    font-family: 'Roboto', sans-serif !important;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="material"] .counter {
+    background: #3f51b5 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="material"] .top-face { border-bottom-color: rgba(63, 81, 181, 0.85) !important; }
+html[data-theme="material"] .bottom-face { border-bottom-color: rgba(255, 64, 129, 0.85) !important; }
+
+html[data-theme="material"] #projects-container > div,
+html[data-theme="material"] #cv-container,
+html[data-theme="material"] #links-container .link-item,
+html[data-theme="material"] #guestbook-container,
+html[data-theme="material"] #bluesky-feed {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+
+
+/* ==========================================================================
+   10. M3 EXPRESSIVE (Material 3 Expressive 2025 — m3-expressive)
+   ========================================================================== */
+html[data-theme="m3-expressive"] body {
+    background-color: #f7f2fa !important;
+    background-image:
+        radial-gradient(circle at 10% 10%, #ffd8e4 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, #d0bcff 0%, transparent 45%) !important;
+    background-attachment: fixed !important;
+    color: #1d1b20 !important;
+    font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif !important;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+html[data-theme="m3-expressive"] table.main-layout {
+    width: 980px;
+    max-width: 96%;
+    background-color: #fef7ff !important;
+    border: none !important;
+    border-radius: 32px !important;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(103, 80, 164, 0.14) !important;
+}
+
+html[data-theme="m3-expressive"] table.main-layout > tbody > tr:first-child > td {
+    background: linear-gradient(125deg, #6750a4 0%, #8e4585 55%, #b5486e 100%) !important;
+    border-bottom: none !important;
+    height: auto !important;
+    padding: 30px 34px !important;
+    text-align: left !important;
+}
+
+html[data-theme="m3-expressive"] table.main-layout > tbody > tr:first-child > td center {
+    text-align: left !important;
+}
+
+html[data-theme="m3-expressive"] h1 {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+    font-size: 36px !important;
+    letter-spacing: -0.5px !important;
+}
+
+html[data-theme="m3-expressive"] table.main-layout > tbody > tr:first-child > td span {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffd8e4 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 600;
+    font-size: 12px !important;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+html[data-theme="m3-expressive"] td.sidebar {
+    background-color: #f3edf7 !important;
+    border-right: none !important;
+    color: #49454f !important;
+    width: 220px;
+    padding: 20px 14px;
+}
+
+html[data-theme="m3-expressive"] td.content {
+    background-color: #fef7ff !important;
+    color: #1d1b20 !important;
+    text-align: left;
+    padding: 28px 34px;
+}
+
+html[data-theme="m3-expressive"] h2,
+html[data-theme="m3-expressive"] h3 {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 600 !important;
+    color: #4f378b !important;
+    border-bottom: none !important;
+    font-size: 26px !important;
+    letter-spacing: -0.3px;
+}
+
+html[data-theme="m3-expressive"] a { color: #6750a4 !important; font-weight: 600; }
+html[data-theme="m3-expressive"] a:visited { color: #7d5260 !important; }
+
+/* Expressive shape-morphing pill buttons */
+html[data-theme="m3-expressive"] .nav-button {
+    background-color: #e8def8 !important;
+    color: #1d192b !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    padding: 11px 16px !important;
+    margin: 7px auto !important;
+    box-shadow: none !important;
+    transition: border-radius 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+html[data-theme="m3-expressive"] .nav-button:hover {
+    background-color: #d0bcff !important;
+    border-radius: 14px !important;
+    transform: scale(1.03);
+}
+
+html[data-theme="m3-expressive"] .nav-button.active-nav {
+    background-color: #6750a4 !important;
+    color: #ffffff !important;
+    border-radius: 16px !important;
+}
+
+html[data-theme="m3-expressive"] .theme-btn {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 14px !important;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.2s ease;
+}
+
+html[data-theme="m3-expressive"] .theme-btn:hover {
+    transform: scale(1.08);
+    background: #e8def8 !important;
+}
+
+html[data-theme="m3-expressive"] .theme-btn.active {
+    background: #ffd8e4 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 0 0 2.5px #6750a4;
+    outline: none;
+}
+
+html[data-theme="m3-expressive"] .marquee-box {
+    background: #ffd8e4 !important;
+    color: #31111d !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700;
+    padding: 8px 18px !important;
+}
+
+html[data-theme="m3-expressive"] .construction {
+    background: #ffecf1 !important;
+    border: none !important;
+    border-radius: 24px !important;
+    color: #7d5260 !important;
+    font-family: 'Fredoka', sans-serif !important;
+    padding: 16px !important;
+}
+
+html[data-theme="m3-expressive"] .counter {
+    background: #4f378b !important;
+    color: #ffd8e4 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 8px 20px !important;
+    font-family: 'Fredoka', monospace !important;
+}
+
+html[data-theme="m3-expressive"] hr,
+html[data-theme="m3-expressive"] hr.divider {
+    background: #e7e0ec !important;
+    height: 2px !important;
+    border-radius: 2px;
+}
+
+html[data-theme="m3-expressive"] .top-face { border-bottom-color: rgba(103, 80, 164, 0.85) !important; }
+html[data-theme="m3-expressive"] .bottom-face { border-bottom-color: rgba(235, 110, 155, 0.85) !important; }
+
+html[data-theme="m3-expressive"] #projects-container > div,
+html[data-theme="m3-expressive"] #cv-container,
+html[data-theme="m3-expressive"] #links-container .link-item,
+html[data-theme="m3-expressive"] #guestbook-container,
+html[data-theme="m3-expressive"] #bluesky-feed {
+    background: #f3edf7 !important;
+    border: none !important;
+    border-radius: 24px !important;
+    padding: 20px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="m3-expressive"] .month-block {
+    background: #f3edf7 !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 10px !important;
+}
+
+html[data-theme="m3-expressive"] .month-name {
+    background: #6750a4 !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+}
+
+
+/* ==========================================================================
+   11. LIQUID GLASS (Apple WWDC 2025 / Tahoe / iOS 26 — liquid-glass)
+   ========================================================================== */
+html[data-theme="liquid-glass"] body {
+    background-color: #0b132b !important;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(192, 132, 252, 0.72) 0%, transparent 44%),
+        radial-gradient(circle at 80% 82%, rgba(251, 113, 133, 0.62) 0%, transparent 48%),
+        radial-gradient(circle at 22% 86%, rgba(52, 211, 153, 0.55) 0%, transparent 46%),
+        linear-gradient(135deg, #090d24 0%, #1a1f4d 50%, #0f294a 100%) !important;
+    background-attachment: fixed !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif !important;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+html[data-theme="liquid-glass"] table.main-layout {
+    width: 980px;
+    max-width: 96%;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(255, 255, 255, 0.14) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    backdrop-filter: blur(32px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.36) !important;
+    border-radius: 28px !important;
+    overflow: hidden;
+    box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.48),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Refractive Glass Header with macOS Traffic Lights */
+html[data-theme="liquid-glass"] table.main-layout > tbody > tr:first-child > td {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.06) 100%
+    ) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+    height: auto !important;
+    padding: 24px 30px !important;
+    position: relative;
+}
+
+html[data-theme="liquid-glass"] table.main-layout > tbody > tr:first-child > td::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow:
+        20px 0 0 #febc2e,
+        40px 0 0 #28c840,
+        0 0 8px rgba(255, 95, 87, 0.5);
+}
+
+html[data-theme="liquid-glass"] h1 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28) !important;
+    font-size: 32px !important;
+    letter-spacing: -0.6px !important;
+}
+
+html[data-theme="liquid-glass"] table.main-layout > tbody > tr:first-child > td span {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    letter-spacing: 0.4px;
+}
+
+html[data-theme="liquid-glass"] td.sidebar {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    width: 215px;
+    padding: 18px 14px;
+}
+
+html[data-theme="liquid-glass"] td.content {
+    background: rgba(15, 20, 40, 0.18) !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    text-align: left;
+    padding: 26px 32px;
+}
+
+html[data-theme="liquid-glass"] h2,
+html[data-theme="liquid-glass"] h3 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: transparent !important;
+    border-left: none !important;
+    padding-bottom: 6px;
+}
+
+html[data-theme="liquid-glass"] a { color: #bae6fd !important; }
+html[data-theme="liquid-glass"] a:visited { color: #e9d5ff !important; }
+
+/* Floating Liquid Glass Pill Buttons */
+html[data-theme="liquid-glass"] .nav-button {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.09) 100%
+    ) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 999px !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 4px 12px rgba(0, 0, 0, 0.16) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    padding: 9px 14px !important;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="liquid-glass"] .nav-button:hover {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0.16) 100%
+    ) !important;
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        0 6px 18px rgba(0, 0, 0, 0.24) !important;
+}
+
+html[data-theme="liquid-glass"] .nav-button.active-nav {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.50) 0%,
+        rgba(180, 225, 255, 0.28) 100%
+    ) !important;
+    border-color: rgba(255, 255, 255, 0.75) !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="liquid-glass"] .theme-btn {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="liquid-glass"] .theme-btn:hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+    transform: scale(1.06);
+}
+
+html[data-theme="liquid-glass"] .theme-btn.active {
+    background: rgba(255, 255, 255, 0.38) !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 0 14px rgba(125, 211, 252, 0.7), inset 0 1px 1px #ffffff;
+    outline: none;
+}
+
+html[data-theme="liquid-glass"] .marquee-box {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    border-radius: 999px !important;
+    padding: 8px 18px !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme="liquid-glass"] .construction {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    border-radius: 20px !important;
+    color: #fde68a !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+html[data-theme="liquid-glass"] .counter {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    border-radius: 999px !important;
+    padding: 6px 18px !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+html[data-theme="liquid-glass"] hr,
+html[data-theme="liquid-glass"] hr.divider {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent) !important;
+    height: 1px !important;
+}
+
+html[data-theme="liquid-glass"] .top-face { border-bottom-color: rgba(125, 211, 252, 0.55) !important; }
+html[data-theme="liquid-glass"] .bottom-face { border-bottom-color: rgba(216, 180, 254, 0.55) !important; }
+
+html[data-theme="liquid-glass"] #bluesky-feed,
+html[data-theme="liquid-glass"] #cv-container,
+html[data-theme="liquid-glass"] #guestbook-container,
+html[data-theme="liquid-glass"] #projects-container > div,
+html[data-theme="liquid-glass"] #links-container .link-item,
+html[data-theme="liquid-glass"] td.content > div[style*="border: 2px ridge"] {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: 20px !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+html[data-theme="liquid-glass"] #bluesky-feed a,
+html[data-theme="liquid-glass"] #cv-container span,
+html[data-theme="liquid-glass"] #cv-container small {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-theme="liquid-glass"] input[type="text"] {
+    background: rgba(0, 0, 0, 0.25) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 12px !important;
+    padding: 8px 12px !important;
+}
+
+html[data-theme="liquid-glass"] td.sidebar > div:last-child {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: 14px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme="liquid-glass"] .year-header { color: #ffffff !important; border-bottom-color: rgba(255, 255, 255, 0.3) !important; }
+html[data-theme="liquid-glass"] .month-block { background: rgba(255, 255, 255, 0.12) !important; border: 1px solid rgba(255, 255, 255, 0.25) !important; border-radius: 16px !important; padding: 8px !important; }
+html[data-theme="liquid-glass"] .month-name { background: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; border-radius: 999px !important; }
+html[data-theme="liquid-glass"] .day-header { background: rgba(255, 255, 255, 0.14) !important; color: #ffffff !important; border-color: rgba(255, 255, 255, 0.2) !important; }
+html[data-theme="liquid-glass"] .day-cell { background: rgba(255, 255, 255, 0.06) !important; color: rgba(255, 255, 255, 0.7) !important; border-color: rgba(255, 255, 255, 0.18) !important; }
+html[data-theme="liquid-glass"] .day-cell.has-puzzle { background: rgba(125, 211, 252, 0.32) !important; color: #ffffff !important; }
+html[data-theme="liquid-glass"] .day-cell.has-puzzle:hover { background: rgba(255, 255, 255, 0.45) !important; color: #0b132b !important; }
+html[data-theme="liquid-glass"] .day-cell.empty { background: rgba(0, 0, 0, 0.12) !important; }
+html[data-theme="liquid-glass"] #hover-tooltip { background: rgba(20, 28, 56, 0.88) !important; backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.35) !important; color: #ffffff !important; border-radius: 12px !important; }
