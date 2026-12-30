@@ -100,6 +100,30 @@ html[data-theme]:not([data-theme="frontpage"]) td.content {
     background-image: none;
 }
 
+/* Inherit theme typography & clean image frames on Projects page */
+html[data-theme]:not([data-theme="frontpage"]) #projects-container p.project-desc {
+    font-family: inherit !important;
+}
+
+html[data-theme]:not([data-theme="frontpage"]) #projects-container .project-image-wrap {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+html[data-theme="metro"] #projects-container .project-image-wrap img,
+html[data-theme="material"] #projects-container .project-image-wrap img {
+    border: none !important;
+}
+
+html[data-theme="m3-expressive"] #projects-container .project-image-wrap img,
+html[data-theme="liquid-glass"] #projects-container .project-image-wrap img,
+html[data-theme="aero"] #projects-container .project-image-wrap img {
+    border: none !important;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
 /* Ensure sidebar Firefox badge adapts cleanly */
 html[data-theme]:not([data-theme="frontpage"]) td.sidebar > div:last-child {
     transition: all 0.2s ease;
@@ -221,7 +245,8 @@ html[data-theme="unix-green"] a:hover {
     text-shadow: none;
 }
 
-html[data-theme="unix-green"] .nav-button {
+html[data-theme="unix-green"] .nav-button,
+html[data-theme="unix-green"] a.nav-button:visited {
     background-color: #051405 !important;
     color: #33ff33 !important;
     border: 1px solid #33ff33 !important;
@@ -238,8 +263,10 @@ html[data-theme="unix-green"] .nav-button::before {
     opacity: 0.8;
 }
 
+html[data-theme="unix-green"] a.nav-button:hover,
 html[data-theme="unix-green"] .nav-button:hover,
-html[data-theme="unix-green"] .nav-button.active-nav {
+html[data-theme="unix-green"] .nav-button.active-nav,
+html[data-theme="unix-green"] a.nav-button.active-nav:visited {
     background-color: #33ff33 !important;
     color: #030803 !important;
     text-shadow: none !important;
@@ -430,7 +457,8 @@ html[data-theme="win1"] h3 {
     text-transform: uppercase;
 }
 
-html[data-theme="win1"] .nav-button {
+html[data-theme="win1"] .nav-button,
+html[data-theme="win1"] a.nav-button:visited {
     background-color: #ffffff !important;
     color: #000000 !important;
     border: 2px solid #000000 !important;
@@ -440,8 +468,10 @@ html[data-theme="win1"] .nav-button {
     box-shadow: none !important;
 }
 
+html[data-theme="win1"] a.nav-button:hover,
 html[data-theme="win1"] .nav-button:hover,
-html[data-theme="win1"] .nav-button.active-nav {
+html[data-theme="win1"] .nav-button.active-nav,
+html[data-theme="win1"] a.nav-button.active-nav:visited {
     background-color: #0000aa !important;
     color: #ffffff !important;
 }
@@ -646,7 +676,8 @@ html[data-theme="mac-classic-bw"] a:hover {
 }
 
 /* Classic 1984 Mac rounded-pill pushbuttons */
-html[data-theme="mac-classic-bw"] .nav-button {
+html[data-theme="mac-classic-bw"] .nav-button,
+html[data-theme="mac-classic-bw"] a.nav-button:visited {
     background-color: #ffffff !important;
     color: #000000 !important;
     border: 2px solid #000000 !important;
@@ -659,13 +690,15 @@ html[data-theme="mac-classic-bw"] .nav-button {
     text-decoration: none !important;
 }
 
+html[data-theme="mac-classic-bw"] a.nav-button:hover,
 html[data-theme="mac-classic-bw"] .nav-button:hover {
     background-color: #000000 !important;
     color: #ffffff !important;
 }
 
 /* Iconic 1984 thick double-bordered default/active Macintosh button */
-html[data-theme="mac-classic-bw"] .nav-button.active-nav {
+html[data-theme="mac-classic-bw"] .nav-button.active-nav,
+html[data-theme="mac-classic-bw"] a.nav-button.active-nav:visited {
     background-color: #000000 !important;
     color: #ffffff !important;
     box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px #000000 !important;
@@ -870,7 +903,8 @@ html[data-theme="aero"] h3 {
 }
 
 /* Glossy Gel Aero Buttons */
-html[data-theme="aero"] .nav-button {
+html[data-theme="aero"] .nav-button,
+html[data-theme="aero"] a.nav-button:visited {
     background: linear-gradient(
         180deg,
         #ffffff 0%,
@@ -1036,7 +1070,8 @@ html[data-theme="metro"] a { color: #5cd2ff !important; }
 html[data-theme="metro"] a:visited { color: #d580ff !important; }
 
 /* Colorful Metro Live Tiles for nav */
-html[data-theme="metro"] .nav-button {
+html[data-theme="metro"] .nav-button,
+html[data-theme="metro"] a.nav-button:visited {
     background-color: #00aba9 !important;
     color: #ffffff !important;
     border: none !important;
@@ -1065,8 +1100,10 @@ html[data-theme="metro"] .nav-button:hover {
     outline: 2px solid #ffffff;
 }
 
-html[data-theme="metro"] .nav-button.active-nav {
+html[data-theme="metro"] .nav-button.active-nav,
+html[data-theme="metro"] a.nav-button.active-nav:visited {
     outline: 2px solid #ffffff;
+    color: #ffffff !important;
     font-weight: 600 !important;
 }
 
@@ -1246,7 +1283,8 @@ html[data-theme="material"] h3 {
 html[data-theme="material"] a { color: #3f51b5 !important; }
 html[data-theme="material"] a:visited { color: #5c6bc0 !important; }
 
-html[data-theme="material"] .nav-button {
+html[data-theme="material"] .nav-button,
+html[data-theme="material"] a.nav-button:visited {
     background-color: #ffffff !important;
     color: #3f51b5 !important;
     border: none !important;
@@ -1266,7 +1304,8 @@ html[data-theme="material"] .nav-button:hover {
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.23) !important;
 }
 
-html[data-theme="material"] .nav-button.active-nav {
+html[data-theme="material"] .nav-button.active-nav,
+html[data-theme="material"] a.nav-button.active-nav:visited {
     background-color: #ff4081 !important;
     color: #ffffff !important;
     box-shadow: 0 3px 6px rgba(255, 64, 129, 0.35) !important;
@@ -1419,7 +1458,8 @@ html[data-theme="m3-expressive"] a { color: #6750a4 !important; font-weight: 600
 html[data-theme="m3-expressive"] a:visited { color: #7d5260 !important; }
 
 /* Expressive shape-morphing pill buttons */
-html[data-theme="m3-expressive"] .nav-button {
+html[data-theme="m3-expressive"] .nav-button,
+html[data-theme="m3-expressive"] a.nav-button:visited {
     background-color: #e8def8 !important;
     color: #1d192b !important;
     border: none !important;
@@ -1439,7 +1479,8 @@ html[data-theme="m3-expressive"] .nav-button:hover {
     transform: scale(1.03);
 }
 
-html[data-theme="m3-expressive"] .nav-button.active-nav {
+html[data-theme="m3-expressive"] .nav-button.active-nav,
+html[data-theme="m3-expressive"] a.nav-button.active-nav:visited {
     background-color: #6750a4 !important;
     color: #ffffff !important;
     border-radius: 16px !important;
@@ -1641,7 +1682,8 @@ html[data-theme="liquid-glass"] a { color: #bae6fd !important; }
 html[data-theme="liquid-glass"] a:visited { color: #e9d5ff !important; }
 
 /* Floating Liquid Glass Pill Buttons */
-html[data-theme="liquid-glass"] .nav-button {
+html[data-theme="liquid-glass"] .nav-button,
+html[data-theme="liquid-glass"] a.nav-button:visited {
     background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0.24) 0%,
@@ -1673,7 +1715,8 @@ html[data-theme="liquid-glass"] .nav-button:hover {
         0 6px 18px rgba(0, 0, 0, 0.24) !important;
 }
 
-html[data-theme="liquid-glass"] .nav-button.active-nav {
+html[data-theme="liquid-glass"] .nav-button.active-nav,
+html[data-theme="liquid-glass"] a.nav-button.active-nav:visited {
     background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0.50) 0%,

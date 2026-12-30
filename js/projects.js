@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ">${project.name}</h3>
                         
                         <!-- 2. Kuvaus -->
-                        <p style="
+                        <p class="project-desc" style="
                             font-family: 'Times New Roman', serif; 
                             font-size: 16px; 
                             line-height: 1.4;
@@ -48,14 +48,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         </p>
                         
                         <!-- 3. Kuva (skaalautuva) - NYT KLIKATTAVA -->
-                        <div style="
-                            background-color: #808080; 
-                            padding: 5px; 
-                            border: 2px inset #ffffff; 
+                        <div class="project-image-wrap" style="
                             text-align: center; 
                             margin-bottom: 15px;
                         ">
-                            <a href="${project.link}" target="_blank">
+                            <a href="${project.link}" target="_blank" style="display: inline-block;">
                                 <img src="${project.image}" alt="${project.name}" style="
                                     max-width: 100%;       /* Ei leveämpi kuin laatikko */
                                     max-height: 300px;     /* Ei korkeampi kuin 300px (säädä tätä jos haluat matalamman) */
