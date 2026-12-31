@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-30",
+    "puzzle_id": "03b03241125e",
+    "difficulty": "Medium",
+    "flavor_text": "The criminals are seasoned cowboys",
+    "share_url": "https://cluesbysam.com/s/archive/03b03241125e",
+    "stats": {
+      "p1": 98300,
+      "p5": 131710,
+      "p10": 157036,
+      "p25": 216270,
+      "p50": 326775,
+      "p75": 498361,
+      "perfect_rate": 0.43223308530887694,
+      "no_hint_rate": 0.6917286727807579
+    }
+  },
+  {
     "date": "2026-12-29",
     "puzzle_id": "db879d9ab626",
     "difficulty": "Medium",
