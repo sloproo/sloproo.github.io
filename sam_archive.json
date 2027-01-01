@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2026-12-31",
+    "puzzle_id": "0b1c39cc41b3",
+    "difficulty": "Tricky",
+    "flavor_text": "Once innocent will stay more alert next year",
+    "share_url": "https://cluesbysam.com/s/archive/0b1c39cc41b3",
+    "stats": {
+      "p1": 170768,
+      "p5": 234968,
+      "p10": 280210,
+      "p25": 374798,
+      "p50": 527586,
+      "p75": 767934,
+      "perfect_rate": 0.2618415285047572,
+      "no_hint_rate": 0.5458061521800789
+    }
+  },
+  {
     "date": "2026-12-30",
     "puzzle_id": "03b03241125e",
     "difficulty": "Medium",
