@@ -14,6 +14,23 @@
     "date": "void"
   },
   {
+    "date": "2027-01-01",
+    "puzzle_id": "11d268c5e5d9",
+    "difficulty": "Tricky",
+    "flavor_text": "Everyone is ready for a new start",
+    "share_url": "https://cluesbysam.com/s/archive/11d268c5e5d9",
+    "stats": {
+      "p1": 185996,
+      "p5": 264607,
+      "p10": 318778,
+      "p25": 430805,
+      "p50": 617740,
+      "p75": 917976,
+      "perfect_rate": 0.23301567783584384,
+      "no_hint_rate": 0.5528742699047033
+    }
+  },
+  {
     "date": "2026-12-31",
     "puzzle_id": "0b1c39cc41b3",
     "difficulty": "Tricky",
